@@ -22,7 +22,7 @@ There is no backend. Calling/chat features are demo/session-only in the browser 
 - **Adjust to the device:** runtime feature detection and progressive enhancement — WebGL2 → WebGL1 → CSS fallback; camera/microphone features fall back gracefully where unsupported; auto quality scaling; honor reduced-motion and low-power signals.
 - **Lane separation — strict:** HIIYAH keeps a **world map**. **No Excalibur Line train in HIIYAH material, and no HIIYAH material in Excalibur Line.** The hologram for HIIYAH is its own world/network globe, never the train or sword.
 - **One-picture rule:** visuals blend into one seamless picture — matched lighting, perspective, color, shadows. Logos merge into the design with no visible outlines or background-box edges.
-- **Cross-app sidebar:** every app in this family (Excalibur Line, FinSwap, HIIYAH, Dominion Network, PMI God's Eye) carries a sidebar linking to all the others. Keep it intact and uniform. Member-to-admin talk in PMI God's Eye routes "via HIIYAH" — keep that naming consistent.
+- **Connections placement (Jay, 2026-12-06 — supersedes the old cross-app sidebar rule):** app-to-app connection features and verbiage stay DISCREET — no sidebar app cards, no connected-apps promotion, no banners. Other family apps are reached only from one small "Connections" link in the footer by the All Rights Reserved line, opening a dedicated Connections page. Keep it that way; do not re-add a cross-app sidebar.
 - **Credit:** the line "Created by OPS' Broker" / "Shared by OPS' Broker" stays in the files. Do not remove it, do not add any other creator name.
 - **Honesty:** never present a demo or session-only feature as live, and never present an eSIM/SIM activation as real — there is no provider connection.
 

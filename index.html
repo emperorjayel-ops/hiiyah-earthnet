@@ -273,7 +273,7 @@
   .main-col{min-width:0}
   .main-col .grid{margin-top:0}
 
-  /* app bridge (sidebar) */
+  /* connections page: app list, toggles, detail, mesh */
   .app-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
   .app-row{
     display:flex;gap:10px;align-items:center;width:100%;
@@ -336,19 +336,43 @@
   .mesh-svg text{font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:600;fill:var(--ink-2);text-anchor:middle}
   @media (prefers-reduced-motion: reduce){.mesh-svg line,.mesh-svg circle{transition:none}}
 
+  /* ---------- dedicated pages (router) ---------- */
+  .page{display:none}
+  .page.active{display:block}
+  .page.card{margin-top:22px}
+  .topnav a[aria-current="page"]{background:var(--teal);color:#fff}
+  a.btn{display:inline-block;text-decoration:none;text-align:center;line-height:1.3}
+  a.brand{text-decoration:none;color:inherit}
+  .page-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .back-to-top{
+    position:fixed;right:16px;bottom:16px;z-index:40;
+    border:1.5px solid var(--teal);background:var(--teal);color:#fff;
+    border-radius:999px;padding:11px 16px;font-weight:600;font-size:14px;min-height:46px;
+    box-shadow:var(--shadow);
+  }
+  .back-to-top:hover{background:var(--teal-bright);border-color:var(--teal-bright)}
+  .back-to-top[hidden]{display:none}
+
   footer{
     border-top:1px solid var(--line);margin-top:34px;padding-top:20px;
     display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     font-size:13px;color:var(--muted);
   }
   footer .f-brand{font-weight:600;color:var(--ink-2)}
+  footer nav{display:flex;gap:14px;flex-wrap:wrap}
+  footer nav a{color:var(--muted);text-decoration:none}
+  footer nav a:hover{color:var(--teal);text-decoration:underline}
+  .conn-block{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .conn-block:first-of-type{border-top:0;padding-top:4px}
+  .conn-block h3{margin-bottom:6px}
+  .share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
+    <a class="brand" href="#/home" aria-label="HIYAA Telecom / EarthNet — home page">
       <div class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.8 4.8a10.2 10.2 0 0 0 0 14.4M19.2 4.8a10.2 10.2 0 0 1 0 14.4"/></svg>
       </div>
@@ -356,13 +380,13 @@
         <div class="brand-name">HIYAA TELECOM</div>
         <div class="brand-sub">EarthNet Interface</div>
       </div>
-    </div>
-    <nav class="topnav" aria-label="Sections">
-      <a href="#network">Network</a>
-      <a href="#apps">Apps</a>
-      <a href="#services">Services</a>
-      <a href="#hubs">Hubs</a>
-      <a href="#console">Console</a>
+    </a>
+    <nav class="topnav" aria-label="Pages">
+      <a href="#/home" data-nav="home">Home</a>
+      <a href="#/network" data-nav="network">Network</a>
+      <a href="#/services" data-nav="services">Services</a>
+      <a href="#/hubs" data-nav="hubs">Hubs</a>
+      <a href="#/console" data-nav="console">Console</a>
     </nav>
     <span class="status-pill"><span class="dot" aria-hidden="true"></span>STEP 1 · INTERFACE</span>
   </div>
@@ -370,57 +394,64 @@
 
 <div class="wrap">
 
+  <div class="page" data-page="home" id="page-home">
   <section class="hero">
     <h1>EarthNet control, run from Fort Valley.</h1>
-    <p>This is the starting interface for HIYAA Telecom / EarthNet — the screen where voice, data, and network services for the Fort Valley headquarters get organized, hub by hub and service by service. Pick a service below, or build a connection request in the console.</p>
+    <p>This is the starting interface for HIYAA Telecom / EarthNet — the screen where voice, data, and network services for the Fort Valley headquarters get organized, hub by hub and service by service. Open the Services page to pick a service, or go to the Console page to build a connection request.</p>
     <div class="hero-meta">
       <span>HQ · FORT VALLEY, GEORGIA</span>
       <span>NETWORK · EARTHNET</span>
       <span>TEAM · MANAGEMENT IN PLACE, JUNE 2025</span>
     </div>
+    <div class="page-actions">
+      <a class="btn" href="#/services">Explore Services</a>
+      <a class="btn ghost" href="#/console">Build a connection request</a>
+      <a class="btn ghost" href="#/network">See the Network</a>
+    </div>
   </section>
 
 
-  <section class="card" style="margin:0 0 18px" aria-label="Clear Magic Mall">
-    <h2 style="margin-top:0">Shop the family marketplace</h2>
-    <p>Clear Magic Mall &mdash; the family&rsquo;s Amazon-style marketplace &mdash; is open. Member sellers bring the products and services, hold them, and ship them themselves; the Mall owns nothing but the connection. One press takes you straight in.</p>
-    <a href="https://emperorjayel-ops.github.io/clear-magic-mall/" target="_blank" rel="noopener" style="display:inline-block;padding:14px 30px;border-radius:12px;background:#f5c451;color:#14100a;font-weight:800;font-size:1.06rem;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.35)">Clear Magic Mall</a>
-  </section>
-  <div class="layout">
-
-    <!-- SIDEBAR · APP BRIDGE -->
-    <aside class="sidebar">
-      <section class="card" id="apps" aria-labelledby="apps-h">
-        <h2 id="apps-h">App Bridge</h2>
-        <h3>Every app on every app</h3>
-        <p style="margin:0;font-size:14.5px">One compilation, not separate islands. This sidebar is the bridge: from here, HIYAA Telecom / EarthNet connects out to each sister app — and each sister app connects back in, so you are on everybody's app and everybody is on yours. The same sidebar rides inside every sister app, pointed back this way.</p>
-
-        <ul class="app-list" id="appList"></ul>
-        <p class="mesh-status"><span class="dot" id="meshDot" aria-hidden="true"></span><span id="meshStatus">No bridges switched on yet.</span></p>
-
-        <div class="bridge-detail" id="appDetail" aria-live="polite"></div>
-
-        <svg class="mesh-svg" viewBox="0 0 260 250" role="img" aria-label="Diagram: all five apps linked to each other in a full mesh. Links light up as bridges are switched on.">
-          <line data-a="hiyaa" data-b="excalibur" x1="130" y1="38" x2="220" y2="103"/><line data-a="hiyaa" data-b="finswap" x1="130" y1="38" x2="186" y2="209"/>
-          <line data-a="hiyaa" data-b="dominion" x1="130" y1="38" x2="74" y2="209"/><line data-a="hiyaa" data-b="godseye" x1="130" y1="38" x2="40" y2="103"/>
-          <line data-a="excalibur" data-b="finswap" x1="220" y1="103" x2="186" y2="209"/><line data-a="excalibur" data-b="dominion" x1="220" y1="103" x2="74" y2="209"/>
-          <line data-a="excalibur" data-b="godseye" x1="220" y1="103" x2="40" y2="103"/><line data-a="finswap" data-b="dominion" x1="186" y1="209" x2="74" y2="209"/>
-          <line data-a="finswap" data-b="godseye" x1="186" y1="209" x2="40" y2="103"/><line data-a="dominion" data-b="godseye" x1="74" y1="209" x2="40" y2="103"/>
-          <circle data-node="hiyaa" class="hub-node" cx="130" cy="38" r="17"/><text x="130" y="16">HIYAA</text>
-          <circle data-node="excalibur" cx="220" cy="103" r="17"/><text x="220" y="134">EXCALIBUR</text>
-          <circle data-node="finswap" cx="186" cy="209" r="17"/><text x="186" y="240">FINSWAP</text>
-          <circle data-node="dominion" cx="74" cy="209" r="17"/><text x="74" y="240">DOMINION</text>
-          <circle data-node="godseye" cx="40" cy="103" r="17"/><text x="40" y="134">GOD'S EYE</text>
-        </svg>
-        <p class="note" style="margin-bottom:0">Pick an app in the list to see its two-way link; tap Connect to switch its bridge on or off. Links in the diagram light up as the mesh fills in.</p>
-      </section>
+    <aside class="card" aria-labelledby="steps-h" style="margin-top:18px">
+      <h2 id="steps-h">How It Moves Forward</h2>
+      <h3>One baby step at a time</h3>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true"></span><div><b>This interface</b><span>Telecom / EarthNet front screen — services, hubs, and the request console.</span></div></li>
+        <li><span class="n" aria-hidden="true"></span><div><b>Assign the open hubs</b><span>Name the remaining state hubs as sites are confirmed.</span></div></li>
+        <li><span class="n" aria-hidden="true"></span><div><b>First connection requests</b><span>Build summaries here, then work them with the team.</span></div></li>
+        <li><span class="n" aria-hidden="true"></span><div><b>Later interfaces</b><span>App interfaces and other doors get added one at a time, after this one.</span></div></li>
+      </ol>
+      <p class="note" style="margin-top:16px">Management: OSwill E. Williams, CEng, MIEE, is on the management team for HIYAA Telecom / EarthNet, in place since June 2025.</p>
     </aside>
+  </div><!-- /page-home -->
+  <!-- PAGE · FAMILY APPS (informational only — connecting lives on the Connections page) -->
+      <section class="card page" data-page="apps" id="page-apps" aria-labelledby="apps-h">
+        <h2 id="apps-h">The Family Apps</h2>
+        <h3>What each app in the family does</h3>
+        <p style="margin:0;font-size:14.5px">HIYAA Telecom / EarthNet is one of five apps from the same family. This page simply describes each one — what it is for and where it lives.</p>
 
-    <div class="main-col">
-  <div class="grid">
+        <ul class="app-list">
+          <li><div class="app-row"><span class="app-ic" aria-hidden="true">HI</span><span class="app-body"><span class="app-name">HIYAA Telecom / EarthNet</span><br><span class="app-domain">this app — you are here</span></span><span class="app-here">YOU ARE HERE</span></div>
+          <p class="note">The telecom and EarthNet interface: voice, broadband, private links, and wireless, run from Fort Valley headquarters.</p></li>
+          <li><div class="app-row"><span class="app-ic alt" aria-hidden="true">EX</span><span class="app-body"><span class="app-name">Excalibur Line</span><br><span class="app-domain">excaliburline.token</span></span></div>
+          <p class="note">The elevated Excalibur Line — the rail network headquartered in Fort Valley, Georgia.</p></li>
+          <li><div class="app-row"><span class="app-ic alt" aria-hidden="true">FS</span><span class="app-body"><span class="app-name">FinSwap</span><br><span class="app-domain">finswap.token</span></span></div>
+          <p class="note">The exchange app — members buy, sell, exchange, and trade, priced in the currencies and gold.</p></li>
+          <li><div class="app-row"><span class="app-ic alt" aria-hidden="true">DN</span><span class="app-body"><span class="app-name">Dominion Network</span><br><span class="app-domain">dominionnetwork.metaverse</span></span></div>
+          <p class="note">The Dominion Network, being built in partnership with the CEO Network, with a stated reach goal of 134 countries including the U.S.</p></li>
+          <li><div class="app-row"><span class="app-ic alt" aria-hidden="true">GE</span><span class="app-body"><span class="app-name">PMIGodsEye — God's Eye</span><br><span class="app-domain">pmigodseye.genesis</span></span></div>
+          <p class="note">God's Eye, on its own genesis domain — the family's member and scholarship app.</p></li>
+          <li><div class="app-row"><span class="app-ic alt" aria-hidden="true">CM</span><span class="app-body"><span class="app-name">Clear Magic Mall</span><br><span class="app-domain">the family marketplace</span></span></div>
+          <p class="note">The family's marketplace. Member sellers bring the products and services, hold them, and ship them themselves. <a href="https://emperorjayel-ops.github.io/clear-magic-mall/" target="_blank" rel="noopener">Visit Clear Magic Mall</a></p></li>
+        </ul>
+        <p class="note" style="margin-bottom:0">Looking to link the apps together? That lives on the <a href="#/connections">Connections</a> page.</p>
+        <div class="page-actions">
+          <a class="btn" href="#/home">Back to Home</a>
+          <a class="btn ghost" href="#/services">Explore Services</a>
+        </div>
+      </section>
 
     <!-- NETWORK -->
-    <section class="card span-12" id="network" aria-labelledby="network-h">
+    <section class="card page" data-page="network" id="page-network" aria-labelledby="network-h">
       <h2 id="network-h">Network Core</h2>
       <h3>Four modules, one backbone</h3>
       <p style="margin:0">EarthNet is organized as four service modules riding one backbone. Each module below is ready to be configured — nothing is switched on until a connection request is built in the console and approved.</p>
@@ -474,10 +505,14 @@
           <span class="mod-state state-standby">STANDBY</span>
         </li>
       </ul>
+      <div class="page-actions">
+        <a class="btn" href="#/console">Build a connection request</a>
+        <a class="btn ghost" href="#/hubs">See the Hubs</a>
+      </div>
     </section>
 
     <!-- HUBS -->
-    <section class="card span-6" id="hubs" aria-labelledby="hubs-h">
+    <section class="card page" data-page="hubs" id="page-hubs" aria-labelledby="hubs-h">
       <h2 id="hubs-h">Hubs</h2>
       <h3>Headquarters &amp; state hubs</h3>
       <p style="margin:0;font-size:14.5px">Fort Valley is headquarters first. The plan connects headquarters to eight major state hubs; two locations are named in the project documents so far, and the remaining hub slots are held open to be assigned.</p>
@@ -489,7 +524,7 @@
         </li>
         <li>
           <span class="hub-pin pin-set">NY</span>
-          <div><div class="hub-name">Kingston, New York</div><div class="hub-role">Named in Trensi Corp letter, Oct 21, 2025</div></div>
+          <div><div class="hub-name">Kingston, New York</div><div class="hub-role">State hub location</div></div>
           <span class="hub-tag">NAMED</span>
         </li>
         <li>
@@ -513,10 +548,14 @@
           <span class="hub-tag">TO ASSIGN</span>
         </li>
       </ul>
+      <div class="page-actions">
+        <a class="btn" href="#/console">Request a connection through a hub</a>
+        <a class="btn ghost" href="#/network">See the Network</a>
+      </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="card span-12" id="services" aria-labelledby="services-h">
+    <section class="card page" data-page="services" id="page-services" aria-labelledby="services-h">
       <h2 id="services-h">Services</h2>
       <h3>Choose a service to see what it covers</h3>
       <div class="svc-grid" role="group" aria-label="Service selector">
@@ -539,10 +578,14 @@
       </div>
 
       <div class="detail" id="svcDetail" aria-live="polite"></div>
+      <div class="page-actions">
+        <a class="btn" href="#/console">Build this as a connection request</a>
+        <a class="btn ghost" href="#/hubs">See the Hubs</a>
+      </div>
     </section>
 
     <!-- CONSOLE -->
-    <section class="card span-12" id="console" aria-labelledby="console-h">
+    <section class="card page" data-page="console" id="page-console" aria-labelledby="console-h">
       <h2 id="console-h">Connection Console</h2>
       <h3>Build a connection request</h3>
       <p style="margin:0">Choose the service, the hub it runs through, and the size of the connection. The console writes it up as a clean request summary you can copy and hand to the team — nothing is ordered or billed from this screen.</p>
@@ -587,31 +630,79 @@
 
       <div class="summary" id="summaryOut" aria-live="polite"></div>
       <p class="note" id="copyNote" role="status"></p>
+      <div class="page-actions">
+        <a class="btn ghost" href="#/services">Review the Services again</a>
+        <a class="btn ghost" href="#/home">Back to Home</a>
+      </div>
     </section>
 
-    <!-- NEXT STEPS -->
-    <aside class="card span-6" aria-labelledby="steps-h">
-      <h2 id="steps-h">How It Moves Forward</h2>
-      <h3>One baby step at a time</h3>
-      <ol class="steps">
-        <li><span class="n" aria-hidden="true"></span><div><b>This interface</b><span>Telecom / EarthNet front screen — services, hubs, and the request console.</span></div></li>
-        <li><span class="n" aria-hidden="true"></span><div><b>Assign the open hubs</b><span>Name the remaining state hubs as sites are confirmed.</span></div></li>
-        <li><span class="n" aria-hidden="true"></span><div><b>First connection requests</b><span>Build summaries here, then work them with the team.</span></div></li>
-        <li><span class="n" aria-hidden="true"></span><div><b>Later interfaces</b><span>App interfaces and other doors get added one at a time, after this one.</span></div></li>
-      </ol>
-      <p class="note" style="margin-top:16px">Management note on file: OSwill E. Williams, CEng, MIEE, accepted an offer on June 9, 2025 to join the management team for HIYAA Telecom / EarthNet.</p>
-    </aside>
+    <!-- CONNECTIONS (reached from the footer link) -->
+    <section class="card page" data-page="connections" id="page-connections" aria-labelledby="connections-h">
+      <h2 id="connections-h">Connections</h2>
+      <h3>Linking, kept in one place</h3>
+      <p style="margin:0;font-size:14.5px">This page is where linking lives. If you want this app tied to the other family apps, a wallet, or social media, it happens here — nowhere else in the app.</p>
 
-  </div>
-    </div>
-  </div>
+      <div class="conn-block">
+        <h3>Family apps</h3>
+        <p style="margin:0;font-size:14.5px">Pick an app in the list to see its two-way link; tap Connect to switch its link on or off. Links in the diagram light up as the links fill in.</p>
+        <ul class="app-list" id="appList"></ul>
+        <p class="mesh-status"><span class="dot" id="meshDot" aria-hidden="true"></span><span id="meshStatus">No links switched on yet.</span></p>
+        <div class="bridge-detail" id="appDetail" aria-live="polite"></div>
+        <svg class="mesh-svg" viewBox="0 0 260 250" role="img" aria-label="Diagram: all five apps linked to each other. Links light up as connections are switched on.">
+          <line data-a="hiyaa" data-b="excalibur" x1="130" y1="38" x2="220" y2="103"/><line data-a="hiyaa" data-b="finswap" x1="130" y1="38" x2="186" y2="209"/>
+          <line data-a="hiyaa" data-b="dominion" x1="130" y1="38" x2="74" y2="209"/><line data-a="hiyaa" data-b="godseye" x1="130" y1="38" x2="40" y2="103"/>
+          <line data-a="excalibur" data-b="finswap" x1="220" y1="103" x2="186" y2="209"/><line data-a="excalibur" data-b="dominion" x1="220" y1="103" x2="74" y2="209"/>
+          <line data-a="excalibur" data-b="godseye" x1="220" y1="103" x2="40" y2="103"/><line data-a="finswap" data-b="dominion" x1="186" y1="209" x2="74" y2="209"/>
+          <line data-a="finswap" data-b="godseye" x1="186" y1="209" x2="40" y2="103"/><line data-a="dominion" data-b="godseye" x1="74" y1="209" x2="40" y2="103"/>
+          <circle data-node="hiyaa" class="hub-node" cx="130" cy="38" r="17"/><text x="130" y="16">HIYAA</text>
+          <circle data-node="excalibur" cx="220" cy="103" r="17"/><text x="220" y="134">EXCALIBUR</text>
+          <circle data-node="finswap" cx="186" cy="209" r="17"/><text x="186" y="240">FINSWAP</text>
+          <circle data-node="dominion" cx="74" cy="209" r="17"/><text x="74" y="240">DOMINION</text>
+          <circle data-node="godseye" cx="40" cy="103" r="17"/><text x="40" y="134">GOD'S EYE</text>
+        </svg>
+      </div>
+
+      <div class="conn-block">
+        <h3>Wallets</h3>
+        <p style="margin:0;font-size:14.5px">Wallets are handled in FinSwap, the family's exchange app. Plan and eSIM payments are not switched on in this app yet, so there is nothing to link a wallet to here today. When a wallet is linked for a payment, it is linked in FinSwap with your own wallet: you sign in your wallet, and all any flow may ask for is a public address — never a seed phrase or private key.</p>
+        <div class="page-actions">
+          <a class="btn ghost" href="https://energysc.org" target="_blank" rel="noopener">Open FinSwap</a>
+        </div>
+      </div>
+
+      <div class="conn-block">
+        <h3>Social media</h3>
+        <p style="margin:0;font-size:14.5px">Share this app on your social accounts, or copy its link to post anywhere.</p>
+        <div class="share-row">
+          <button type="button" class="btn ghost" data-share="x">Share on X</button>
+          <button type="button" class="btn ghost" data-share="facebook">Share on Facebook</button>
+          <button type="button" class="btn ghost" data-share="whatsapp">Share on WhatsApp</button>
+          <button type="button" class="btn ghost" id="copyLinkBtn">Copy link</button>
+        </div>
+        <p class="note" id="shareNote" role="status"></p>
+      </div>
+
+      <div class="page-actions">
+        <a class="btn" href="#/home">Back to Home</a>
+        <a class="btn ghost" href="#/apps">About the family apps</a>
+      </div>
+    </section>
+
 
   <footer>
     <span><span class="f-brand">HIYAA Telecom / EarthNet</span> · Fort Valley, Georgia</span>
+    <nav aria-label="Footer">
+      <a href="#/connections">Connections</a>
+      <a href="#/apps">Family Apps</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <span>&copy; OMNI-PRESENT SOLUTIONS, INC. · All rights reserved</span>
     <span>Created by OPS' Broker</span>
   </footer>
 
 </div>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" hidden>&uarr; Back to top</button>
 
 <script>
   var SERVICES = {
@@ -749,7 +840,7 @@
     },
     {
       key: 'godseye', mark: 'GE', name: "PMIGodsEye — God's Eye", domain: 'pmigodseye.genesis',
-      what: "God's Eye, on its own genesis domain — part of the same family of apps, linked in through the bridge like every other."
+      what: "God's Eye, on its own genesis domain — the family's member and scholarship app."
     }
   ];
   var bridges = {}; // key -> true when that app's bridge is switched on
@@ -770,7 +861,7 @@
       main.type = 'button';
       main.className = 'app-main';
       main.setAttribute('aria-pressed', app.key === selectedApp ? 'true' : 'false');
-      main.setAttribute('aria-label', 'Show the bridge link for ' + app.name);
+      main.setAttribute('aria-label', 'Show the connection for ' + app.name);
       main.innerHTML = '<span class="app-ic' + (app.here ? '' : ' alt') + '" aria-hidden="true">' + app.mark + '</span>' +
         '<span class="app-body"><span class="app-name">' + app.name + '</span><br>' +
         '<span class="app-domain">' + app.domain + '</span></span>';
@@ -814,14 +905,14 @@
       '<p class="covers mono" style="font-family:\'IBM Plex Mono\',monospace;font-size:12.5px;color:var(--muted)">' + app.domain + '</p>' +
       '<p class="covers">' + app.what + '</p>';
     if (app.here){
-      html += '<div class="way"><b>This is home base</b><span>Every other app in the family bridges into this interface, and this interface bridges out to each of them — one compilation.</span></div>';
+      html += '<div class="way"><b>This is the app you are in</b><span>Every other app in the family links into this interface from this page, and this interface links back out to each of them.</span></div>';
     } else {
-      html += '<div class="way"><b>Bridge status — ' + (bridges[app.key] ? 'on' : 'off') + '</b><span>' +
+      html += '<div class="way"><b>Link status — ' + (bridges[app.key] ? 'on' : 'off') + '</b><span>' +
         (bridges[app.key]
           ? 'The two-way link between HIYAA Telecom / EarthNet and ' + app.name + ' is open.'
           : 'Tap Connect on ' + app.name + ' above to open its two-way link.') + '</span></div>' +
         '<div class="way"><b>You on their app</b><span>HIYAA Telecom / EarthNet shows up inside ' + app.name + ' — your services, reachable without leaving their app.</span></div>' +
-        '<div class="way"><b>Them on your app</b><span>' + app.name + ' shows up right here inside HIYAA Telecom / EarthNet, in this sidebar.</span></div>';
+        '<div class="way"><b>Them on your app</b><span>' + app.name + ' shows up right here inside HIYAA Telecom / EarthNet, on this Connections page.</span></div>';
     }
     html += '<div class="way"><b>Linked to every other app</b><span>No app stands alone — each one connects to all the rest:</span>' +
       '<div class="mesh-chips">' + chips + '</div></div>';
@@ -832,13 +923,13 @@
     var on = Object.keys(bridges).filter(function(k){ return bridges[k]; }).length;
     var total = APPS.length - 1;
     if (on === 0){
-      meshStatus.textContent = 'No bridges switched on yet — connect an app to open its two-way link.';
+      meshStatus.textContent = 'No links switched on yet — connect an app to open its two-way link.';
       meshDot.classList.remove('live');
     } else if (on === total){
-      meshStatus.textContent = 'Full mesh: all ' + total + ' bridges on — every app reaches every app.';
+      meshStatus.textContent = 'All ' + total + ' links on — every app reaches every app.';
       meshDot.classList.add('live');
     } else {
-      meshStatus.textContent = on + ' of ' + total + ' bridges on.';
+      meshStatus.textContent = on + ' of ' + total + ' links on.';
       meshDot.classList.add('live');
     }
   }
@@ -859,6 +950,106 @@
 
   function renderBridge(){ renderAppList(); renderAppDetail(); renderMeshStatus(); renderMesh(); }
   renderBridge();
+
+  // ---- social share (Connections page) ----
+  var shareNote = document.getElementById('shareNote');
+  function appLink(){ return window.location.href.split('#')[0] + '#/home'; }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function(btn){
+    btn.addEventListener('click', function(){
+      var url = encodeURIComponent(appLink());
+      var text = encodeURIComponent('HIYAA Telecom / EarthNet — voice, broadband, private links, and wireless, run from Fort Valley, Georgia.');
+      var target = '';
+      var kind = btn.getAttribute('data-share');
+      if (kind === 'x'){ target = 'https://twitter.com/intent/tweet?text=' + text + '&url=' + url; }
+      else if (kind === 'facebook'){ target = 'https://www.facebook.com/sharer/sharer.php?u=' + url; }
+      else if (kind === 'whatsapp'){ target = 'https://wa.me/?text=' + text + '%20' + url; }
+      if (target){
+        window.open(target, '_blank', 'noopener,width=640,height=560');
+        shareNote.textContent = 'Share window opened — finish the post there.';
+      }
+    });
+  });
+  var copyLinkBtn = document.getElementById('copyLinkBtn');
+  copyLinkBtn.addEventListener('click', function(){
+    var link = appLink();
+    function done(){ shareNote.textContent = 'Link copied — paste it anywhere.'; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = link;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(err){ shareNote.textContent = 'Copy did not work here — the link is the address of this app, ending in #/home.'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done, fallback);
+    } else { fallback(); }
+  });
+  // ---- dedicated page router ----
+  // Every nav link opens its own page view (hash route). No in-page anchor scrolling.
+  var PAGES = ['home', 'network', 'apps', 'services', 'hubs', 'console', 'connections'];
+  var PAGE_TITLES = {
+    home: 'HIYAA Telecom / EarthNet — Home',
+    network: 'Network Core — HIYAA Telecom / EarthNet',
+    apps: 'The Family Apps — HIYAA Telecom / EarthNet',
+    services: 'Services — HIYAA Telecom / EarthNet',
+    hubs: 'Hubs — HIYAA Telecom / EarthNet',
+    console: 'Connection Console — HIYAA Telecom / EarthNet',
+    connections: 'Connections — HIYAA Telecom / EarthNet'
+  };
+  var pageEls = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.page'), function(el){
+    pageEls[el.getAttribute('data-page')] = el;
+  });
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav a[data-nav]'));
+
+  function routeFromHash(){
+    var h = window.location.hash || '';
+    if (h.indexOf('#/') === 0){
+      var r = h.slice(2).split('/')[0].split('?')[0];
+      return PAGES.indexOf(r) >= 0 ? r : 'home';
+    }
+    if (h.charAt(0) === '#' && PAGES.indexOf(h.slice(1)) >= 0){ return h.slice(1); } // legacy #services etc.
+    return 'home';
+  }
+  function showPage(){
+    var route = routeFromHash();
+    PAGES.forEach(function(p){
+      var el = pageEls[p];
+      if (!el) return;
+      if (p === route){ el.classList.add('active'); el.removeAttribute('hidden'); }
+      else { el.classList.remove('active'); el.setAttribute('hidden', ''); }
+    });
+    navLinks.forEach(function(a){
+      if (a.getAttribute('data-nav') === route){ a.setAttribute('aria-current', 'page'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+    document.title = PAGE_TITLES[route] || PAGE_TITLES.home;
+    window.scrollTo(0, 0); // a new page starts at its top
+  }
+  // Rewrite legacy in-page anchors (#services) to page routes (#/services) without a scroll jump.
+  if (window.location.hash && window.location.hash.indexOf('#/') !== 0 &&
+      PAGES.indexOf(window.location.hash.slice(1)) >= 0){
+    history.replaceState(null, '', '#/' + window.location.hash.slice(1));
+  }
+  window.addEventListener('hashchange', showPage);
+  showPage();
+
+  // ---- back to top (the only scroll-to-top in the app; appears after scrolling down) ----
+  var backToTop = document.getElementById('backToTop');
+  function syncBackToTop(){
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    backToTop.hidden = y < 420;
+  }
+  window.addEventListener('scroll', syncBackToTop, { passive: true });
+  window.addEventListener('resize', syncBackToTop);
+  backToTop.addEventListener('click', function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  syncBackToTop();
 </script>
 </body>
 </html>

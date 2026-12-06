@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="HIIYAH" />
+<meta name="theme-color" content="#0e5b4f" />
+<style>
+.ops-install-card{border:1px solid rgba(140,140,140,.4);border-radius:14px;padding:16px 18px;margin:14px 0;text-align:left}
+.ops-install-current{outline:2px solid #c9a227;outline-offset:2px}
+.ops-install-btn{font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;border:0;background:#c9a227;color:#14100a;cursor:pointer;margin:4px 0 10px}
+.ops-install-note{opacity:.78;font-size:.93em}
+</style>
 <title>Telecom / EarthNet Interface</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -387,6 +400,7 @@
       <a href="#/services" data-nav="services">Services</a>
       <a href="#/hubs" data-nav="hubs">Hubs</a>
       <a href="#/console" data-nav="console">Console</a>
+        <a href="#/install" data-nav="install">Install</a>
     </nav>
     <span class="status-pill"><span class="dot" aria-hidden="true"></span>STEP 1 · INTERFACE</span>
   </div>
@@ -637,6 +651,34 @@
     </section>
 
     <!-- CONNECTIONS (reached from the footer link) -->
+    <!-- INSTALL -->
+    <section class="card page" data-page="install" id="page-install" aria-labelledby="install-h">
+      <h2 id="install-h">Install HIIYAH</h2>
+      <p>HIIYAH installs straight from the web today — no store account needed. Add it to your home screen and it gets its own icon and opens full-screen, like a store app. This installs the HIIYAH web app today; the Apple App Store listing comes later.</p>
+      <div class="ops-install-card" data-platform="ios">
+        <h3>iPhone &amp; iPad — use Safari</h3>
+        <ol>
+          <li>Open this page in <b>Safari</b> (this step only works in Safari).</li>
+          <li>Tap the <b>Share</b> button — the square with an arrow pointing up.</li>
+          <li>Scroll the share sheet and tap <b>“Add to Home Screen.”</b></li>
+          <li>Tap <b>Add</b> in the top-right corner.</li>
+        </ol>
+        <p>Done — the HIIYAH icon now sits on your home screen. Tap it any time and HIIYAH opens full-screen, just like an app from the store.</p>
+      </div>
+      <div class="ops-install-card" data-platform="android">
+        <h3>Android — use Chrome</h3>
+        <p><button type="button" class="ops-install-btn">Install HIIYAH</button></p>
+        <p class="ops-install-hint" hidden>If no install prompt appears, use the Chrome menu steps below — they do the same job.</p>
+        <ol>
+          <li>Open this page in <b>Chrome</b>.</li>
+          <li>Tap the <b>⋮ menu</b> in the top-right corner.</li>
+          <li>Tap <b>“Install app”</b> (or “Add to Home screen”), then confirm <b>Install</b>.</li>
+        </ol>
+        <p>There is no store listing for this app yet — the home-screen install on this page is the way in today.</p>
+      </div>
+      <p class="ops-install-note">Honest note: this installs the HIIYAH web app today. The Apple App Store listing is not live yet — when it is, this page will link to it.</p>
+    </section>
+
     <section class="card page" data-page="connections" id="page-connections" aria-labelledby="connections-h">
       <h2 id="connections-h">Connections</h2>
       <h3>Linking, kept in one place</h3>
@@ -694,6 +736,7 @@
     <nav aria-label="Footer">
       <a href="#/connections">Connections</a>
       <a href="#/apps">Family Apps</a>
+      <a href="#/install">Install</a>
       <a href="privacy.html">Privacy</a>
     </nav>
     <span>&copy; OMNI-PRESENT SOLUTIONS, INC. · All rights reserved</span>
@@ -989,7 +1032,7 @@
   });
   // ---- dedicated page router ----
   // Every nav link opens its own page view (hash route). No in-page anchor scrolling.
-  var PAGES = ['home', 'network', 'apps', 'services', 'hubs', 'console', 'connections'];
+  var PAGES = ['home', 'network', 'apps', 'services', 'hubs', 'console', 'connections', 'install'];
   var PAGE_TITLES = {
     home: 'HIYAA Telecom / EarthNet — Home',
     network: 'Network Core — HIYAA Telecom / EarthNet',
@@ -1050,6 +1093,26 @@
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
   syncBackToTop();
+</script>
+
+<script>
+(function(){
+  var deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('.ops-install-btn'):null;
+    if(!b)return;
+    if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}
+    else{var h=document.querySelector('.ops-install-hint');if(h)h.hidden=false;}
+  });
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var card=document.querySelector(ios?'.ops-install-card[data-platform="ios"]':'.ops-install-card[data-platform="android"]');
+  if(card)card.classList.add('ops-install-current');
+  if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches){
+    var n=document.querySelector('.ops-install-note');
+    if(n)n.textContent='You are running the installed app right now — it is already on your home screen.';
+  }
+})();
 </script>
 </body>
 </html>

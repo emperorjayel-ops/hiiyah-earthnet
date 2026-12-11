@@ -781,7 +781,7 @@
       <h2 id="calls-h">Calls</h2>
       <h3>Voice, video, and conference calls — phone to phone</h3>
       <p style="margin:0;font-size:14.5px">Call anyone who also has HIIYAH. Start a call below and share its room code or link — the other person opens HIIYAH, enters the code on this page, and joins the same call. Voice calls, video calls, and conferences (many people in one room) all work this way.</p>
-      <p class="note">How it works, plainly: calls run on <b>Jitsi Meet</b>, open-source WebRTC software, over the public Jitsi service run by the Debian project at jitsi.debian.social. HIIYAH provides the pages, your profile, and the room flow — <b>OPS does not run its own call servers yet</b>, and this page does not claim otherwise. Your profile below is stored on this device only; it is not a server account.</p>
+      <p class="note">How it works, plainly: calls run on <b>Jitsi Meet</b>, open-source WebRTC software, over the public Jitsi service run by CCC Hamburg at jitsi.hamburg.ccc.de. HIIYAH provides the pages, your profile, and the room flow — <b>OPS does not run its own call servers yet</b>, and this page does not claim otherwise. Your profile below is stored on this device only; it is not a server account.</p>
 
       <div class="detail">
         <h3>Your profile — how you appear in calls</h3>
@@ -1571,7 +1571,7 @@
 <script>
 (function(){
   'use strict';
-  var JITSI_DOMAIN = 'jitsi.debian.social';
+  var JITSI_DOMAIN = 'jitsi.hamburg.ccc.de';
   var LS_PROFILE = 'hiiyah_profile_v1', LS_RECENT = 'hiiyah_recent_rooms_v1', LS_MUSE = 'hiiyah_muse_v1';
 
   function lsGet(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }

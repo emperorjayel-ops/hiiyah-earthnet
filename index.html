@@ -781,7 +781,7 @@
       <h2 id="calls-h">Calls</h2>
       <h3>Voice, video, and conference calls — phone to phone</h3>
       <p style="margin:0;font-size:14.5px">Call anyone who also has HIIYAH. Start a call below and share its room code or link — the other person opens HIIYAH, enters the code on this page, and joins the same call. Voice calls, video calls, and conferences (many people in one room) all work this way.</p>
-      <p class="note">How it works, plainly: calls run on <b>Jitsi Meet</b>, open-source WebRTC software, over the public Jitsi service run by Freifunk Munich at meet.ffmuc.net. HIIYAH provides the pages, your profile, and the room flow — <b>OPS does not run its own call servers yet</b>, and this page does not claim otherwise. Your profile below is stored on this device only; it is not a server account.</p>
+      <p class="note">How it works, plainly: calls run on <b>Jitsi Meet</b>, open-source WebRTC software, over the public Jitsi service run by the Debian project at jitsi.debian.social. HIIYAH provides the pages, your profile, and the room flow — <b>OPS does not run its own call servers yet</b>, and this page does not claim otherwise. Your profile below is stored on this device only; it is not a server account.</p>
 
       <div class="detail">
         <h3>Your profile — how you appear in calls</h3>
@@ -882,7 +882,7 @@
       <h2 id="messages-h">Messages</h2>
       <h3>Leave a message — or send a picture, a video, or a file</h3>
       <p style="margin:0;font-size:14.5px">Calling on HIIYAH is app-to-app: both people have to be on HIIYAH for a call to go through, and if the other person is not there, it just rings. This page is what you do then — <b>leave them a message</b>. Write a text, record a voice message or a video message, or send a picture, a video, or any file, addressed to their HIIYAH room code.</p>
-      <p class="note">How messages work, plainly: you make the message here and press Send. Send hands the message — the actual recording, picture, video, or file — to your device's <b>share sheet</b>, so you pick how it reaches them (text message, email, or any app you both use), and a copy is kept in your <b>outbox on this device</b> below. HIIYAH does not run a message server yet, so a message does not land inside the other person's HIIYAH on its own — an in-app mailbox is a server step, and this page does not claim otherwise. While you are both in a call together, you can also type to each other in the call's own chat.</p>
+      <p class="note">How messages work, plainly: write or record a message here, address it to their HIIYAH room code, and press Send. The message goes to the <b>OPS mailbox</b> — a small open-source server — and lands in their <b>in-app inbox</b> below, inside HIIYAH, the next time they open the app. This app finds the mailbox's current address on its own. A copy of everything you send is also kept in your <b>outbox on this device</b>. If the mailbox cannot be reached, Send uses your device's <b>share sheet</b> instead, so you can still pick how the message travels. While you are both in a call together, you can also type to each other in the call's own chat.</p>
 
       <div class="detail">
         <h3>New message</h3>
@@ -932,6 +932,18 @@
           <a class="btn ghost" href="#/calls">Back to Calls</a>
         </div>
         <p class="note" id="msgStatus" role="status"></p>
+        <p class="note" id="msgFromNote"></p>
+      </div>
+
+      <div class="detail" id="inboxBox">
+        <h3>Your inbox</h3>
+        <p class="covers">Messages other HIIYAH users leave for <b>your room code</b> land here, inside the app — no share sheet needed. Your room code is <b class="room-code" id="inboxCode">…</b>, the same code as on your Calls page. The mailbox is a small open-source server run by OPS; this app finds its current address on its own.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="inboxRefresh">Check inbox</button>
+        </div>
+        <p class="note" id="inboxStatus" role="status"></p>
+        <ul class="recent-list" id="inboxList"></ul>
+        <p class="note" id="inboxEmpty">Nothing here yet — when someone leaves you a message, it shows up here.</p>
       </div>
 
       <div class="detail" id="outboxBox">
@@ -1559,7 +1571,7 @@
 <script>
 (function(){
   'use strict';
-  var JITSI_DOMAIN = 'meet.ffmuc.net';
+  var JITSI_DOMAIN = 'jitsi.debian.social';
   var LS_PROFILE = 'hiiyah_profile_v1', LS_RECENT = 'hiiyah_recent_rooms_v1', LS_MUSE = 'hiiyah_muse_v1';
 
   function lsGet(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
@@ -1909,11 +1921,17 @@
     };
     msgSave(rec).then(function(){
       paintOutbox();
-      shareMsg(rec).then(function(how){
-        if (how === 'shared') setMsgStatus('Sent — your device shared it with the message attached, and a copy is in your outbox below.');
-        else if (how === 'shared-text') setMsgStatus('The text was shared. The recording/file itself is saved in your outbox below — use its Download or Share again button to send the file itself.');
-        else if (how === 'cancelled') setMsgStatus('Saved to your outbox below — the share was cancelled, so nothing was sent yet. Use Share again there when you are ready.');
-        else setMsgStatus('Saved to your outbox below — this browser has no share sheet, so use Download there to send it.');
+      mbDeliver(rec).then(function(delivered){
+        if (delivered){
+          setMsgStatus('Delivered — it is in their HIIYAH inbox now, and a copy is in your outbox below.');
+          return;
+        }
+        shareMsg(rec).then(function(how){
+          if (how === 'shared') setMsgStatus('Sent — your device shared it with the message attached, and a copy is in your outbox below.');
+          else if (how === 'shared-text') setMsgStatus('The text was shared. The recording/file itself is saved in your outbox below — use its Download or Share again button to send the file itself.');
+          else if (how === 'cancelled') setMsgStatus('Saved to your outbox below — the share was cancelled, so nothing was sent yet. Use Share again there when you are ready.');
+          else setMsgStatus('Saved to your outbox below — this browser has no share sheet, so use Download there to send it.');
+        });
       });
       // clear the compose area
       document.getElementById('msgText').value = '';
@@ -1928,6 +1946,123 @@
     });
   });
   paintOutbox();
+
+  // ---------- In-app mailbox (OPS's open-source store-and-forward server) ----------
+  // The app discovers the mailbox's current address from mailbox.json on
+  // this site, claims this device's room code once, then sends and receives
+  // through the server. If the mailbox cannot be reached, sending falls
+  // back to the share sheet, exactly as before.
+  var MB_LS = 'hiiyah_mailbox_v1', mbCache = null;
+  function mbFetch(url, opts){
+    opts = opts || {};
+    if (typeof AbortController !== 'undefined'){
+      var ac = new AbortController(); opts.signal = ac.signal;
+      setTimeout(function(){ try { ac.abort(); } catch(e){} }, 20000);
+    }
+    return fetch(url, opts);
+  }
+  function mbReady(){
+    if (mbCache) return mbCache;
+    mbCache = (function(){
+      var myCode = profile().code;
+      return mbFetch('mailbox.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(cfg){
+        var bases = (cfg && cfg.endpoints) || [];
+        var chain = Promise.resolve(null);
+        bases.forEach(function(base){
+          chain = chain.then(function(found){
+            if (found) return found;
+            return mbFetch(base + '/health').then(function(r){ return r.ok ? base : null; }).catch(function(){ return null; });
+          });
+        });
+        return chain.then(function(base){
+          if (!base) return null;
+          var saved = lsGet(MB_LS) || {};
+          if (saved.code === myCode && saved.token) return { base: base, code: myCode, token: saved.token };
+          return mbFetch(base + '/v1/hiiyah/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: myCode }) }).then(function(r){
+            if (r.status === 201) return r.json().then(function(j){ lsSet(MB_LS, { code: myCode, token: j.token }); return { base: base, code: myCode, token: j.token }; });
+            return null; // 409: this code's mailbox was claimed on another device
+          }).catch(function(){ return null; });
+        });
+      }).catch(function(){ return null; });
+    })();
+    mbCache.then(function(mb){ if (!mb) mbCache = null; });
+    return mbCache;
+  }
+  function mbCall(mb, path, opts){
+    opts = opts || {};
+    opts.headers = { 'Content-Type': 'application/json', 'X-Mailbox-Token': mb.token };
+    if (opts.body && typeof opts.body !== 'string') opts.body = JSON.stringify(opts.body);
+    return mbFetch(mb.base + '/v1/hiiyah' + path, opts);
+  }
+  function blobToDataUrl(blob){
+    return new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); });
+  }
+  function mbDeliver(rec){
+    return mbReady().then(function(mb){
+      if (!mb) return false;
+      var payload = { from: mb.code, to: rec.to, kind: rec.kind, text: rec.text || '', fileName: rec.fileName || '', mime: rec.mime || '' };
+      var prep = rec.blob ? blobToDataUrl(rec.blob).then(function(d){ payload.dataBase64 = d; }) : Promise.resolve();
+      return prep.then(function(){
+        return mbCall(mb, '/messages', { method: 'POST', body: payload }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+      });
+    }).catch(function(){ return false; });
+  }
+  function setInboxStatus(t){ var el = document.getElementById('inboxStatus'); if (el) el.textContent = t; }
+  function paintInbox(){
+    var list = document.getElementById('inboxList'), empty = document.getElementById('inboxEmpty'), codeEl = document.getElementById('inboxCode');
+    if (!list) return;
+    var myCode = profile().code;
+    if (codeEl) codeEl.textContent = myCode;
+    var fromNote = document.getElementById('msgFromNote');
+    if (fromNote) fromNote.textContent = 'You are sending as ' + myCode + ' — your HIIYAH room code.';
+    setInboxStatus('Checking the mailbox…');
+    mbReady().then(function(mb){
+      if (!mb){ setInboxStatus('The mailbox could not be reached from this device right now. Messages you send will use the share sheet instead, and a copy stays in your outbox.'); return; }
+      mbCall(mb, '/inbox/' + encodeURIComponent(mb.code), { method: 'GET' }).then(function(r){ return r.json(); }).then(function(j){
+        var msgs = (j && j.messages) || [];
+        list.innerHTML = '';
+        msgs.forEach(function(m){
+          var li = document.createElement('li'); li.className = 'msg-item';
+          var meta = document.createElement('div'); meta.className = 'meta';
+          meta.textContent = 'From ' + m.from + ' · ' + m.kind + ' · ' + new Date(m.createdAt * 1000).toLocaleString() + (m.read ? '' : ' · NEW');
+          li.appendChild(meta);
+          if (m.text){ var p = document.createElement('p'); p.style.margin = '6px 0 0'; p.textContent = m.text; li.appendChild(p); }
+          var row = document.createElement('div'); row.className = 'btn-row';
+          if (m.size > 0){
+            var load = document.createElement('button'); load.type = 'button'; load.className = 'btn ghost'; load.textContent = m.kind === 'picture' ? 'View picture' : 'Play / download attachment';
+            load.addEventListener('click', function(){
+              load.textContent = 'Loading…';
+              mbFetch(mb.base + '/v1/hiiyah/messages/' + m.id + '/media?code=' + encodeURIComponent(mb.code), { headers: { 'X-Mailbox-Token': mb.token } }).then(function(r){ return r.blob(); }).then(function(blob){
+                var url = URL.createObjectURL(blob);
+                if (m.kind === 'voice'){ var a = document.createElement('audio'); a.controls = true; a.src = url; a.className = 'msg-media'; li.appendChild(a); }
+                else if (m.kind === 'video message' || m.kind === 'video'){ var v = document.createElement('video'); v.controls = true; v.src = url; v.className = 'msg-media'; v.setAttribute('playsinline', ''); li.appendChild(v); }
+                else if (m.kind === 'picture'){ var im = document.createElement('img'); im.src = url; im.className = 'msg-media'; im.alt = ''; li.appendChild(im); }
+                var dl = document.createElement('a'); dl.className = 'btn ghost'; dl.href = url; dl.setAttribute('download', m.fileName || 'hiiyah-message'); dl.textContent = 'Download'; row.appendChild(dl);
+                load.remove();
+              }).catch(function(){ load.textContent = 'Could not load — try again'; });
+            });
+            row.appendChild(load);
+          }
+          if (!m.read){
+            var rd = document.createElement('button'); rd.type = 'button'; rd.className = 'btn ghost'; rd.textContent = 'Mark read';
+            rd.addEventListener('click', function(){ mbCall(mb, '/messages/' + m.id + '/read', { method: 'POST', body: { code: mb.code } }).then(paintInbox); });
+            row.appendChild(rd);
+          }
+          var del = document.createElement('button'); del.type = 'button'; del.className = 'btn ghost'; del.textContent = 'Delete';
+          del.addEventListener('click', function(){ mbCall(mb, '/messages/' + m.id + '?code=' + encodeURIComponent(mb.code), { method: 'DELETE' }).then(paintInbox); });
+          row.appendChild(del);
+          li.appendChild(row);
+          list.appendChild(li);
+        });
+        if (empty) empty.style.display = msgs.length ? 'none' : '';
+        setInboxStatus(msgs.length ? ('Mailbox connected — ' + msgs.length + ' message' + (msgs.length === 1 ? '' : 's') + ' for ' + mb.code + '.') : ('Mailbox connected for ' + mb.code + ' — no messages yet.'));
+      }).catch(function(){ setInboxStatus('The mailbox answered but the inbox could not be loaded. Try Check inbox again.'); });
+    });
+  }
+  var inboxBtn = document.getElementById('inboxRefresh');
+  if (inboxBtn) inboxBtn.addEventListener('click', paintInbox);
+  window.addEventListener('hashchange', function(){ if ((window.location.hash || '').indexOf('#/messages') === 0) paintInbox(); });
+  if ((window.location.hash || '').indexOf('#/messages') === 0) paintInbox();
 
   // ---------- Ringing (app-to-app: it rings until they pick up) ----------
   var ringCtx = null, ringTimer = null;

@@ -189,7 +189,7 @@
   .mod-name{font-weight:600;font-size:15px}
   .mod-desc{font-size:13.5px;color:var(--muted);margin-top:1px}
   .mod-state{
-    font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
     padding:4px 8px;border-radius:999px;white-space:nowrap;margin-top:2px;
   }
   .state-ready{background:var(--teal-soft);color:var(--teal)}
@@ -225,14 +225,14 @@
   .hub-list li:first-child{border-top:0}
   .hub-pin{
     width:30px;height:30px;flex:0 0 30px;border-radius:50%;
-    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;
+    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;
   }
   .pin-hq{background:var(--teal);color:#fff}
   .pin-set{background:var(--teal-soft);color:var(--teal)}
   .pin-open{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line-strong)}
   .hub-name{font-weight:600;font-size:14.5px}
   .hub-role{font-size:12.5px;color:var(--muted)}
-  .hub-tag{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);white-space:nowrap}
+  .hub-tag{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);white-space:nowrap}
 
   /* console form */
   .form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
@@ -304,14 +304,14 @@
   .app-ic{
     width:38px;height:38px;flex:0 0 38px;border-radius:9px;
     background:var(--teal);color:#fff;display:grid;place-items:center;
-    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.02em;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.02em;
   }
   .app-ic.alt{background:var(--surface);color:var(--teal);border:1.5px solid var(--teal)}
   .app-body{flex:1;min-width:0}
   .app-name{font-weight:700;font-size:15px;line-height:1.25}
   .app-domain{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
   .app-here{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
     background:var(--teal);color:#fff;padding:4px 8px;border-radius:999px;white-space:nowrap;
   }
   .bridge-btn{
@@ -333,7 +333,7 @@
   .way span{font-size:13.5px;color:var(--muted)}
   .mesh-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
   .mesh-chips span{
-    font-family:"IBM Plex Mono",monospace;font-size:11.5px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;
     border:1px solid var(--line-strong);border-radius:999px;padding:4px 9px;color:var(--ink-2);
     background:var(--surface-2);
   }
@@ -477,7 +477,7 @@
 <meta name="twitter:title" content="HIIYAH | Free Voice Calls, Video Calls &amp; Conference Calls — Telecom &amp; EarthNet" />
 <meta name="twitter:description" content="HIIYAH is the telecom app of Omni-Present Solutions: free app-to-app voice calls, video calls and conference calls over the internet, plus telecom services and EarthNet hubs run from Fort Valley, Georgia. Calls run on open-source WebRTC (Jitsi Meet)." />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HIIYAH", "description": "HIIYAH is the telecom app of Omni-Present Solutions: free app-to-app voice calls, video calls and conference calls over the internet, plus telecom services and EarthNet hubs run from Fort Valley, Georgia. Calls run on open-source WebRTC (Jitsi Meet).", "applicationCategory": "CommunicationApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Omni-Present Solutions, Inc."}, "url": "https://emperorjayel-ops.github.io/hiiyah-earthnet/"}</script>
-</head>
+<style> /* =====================================================================    HIIYAH — phone sizing fixes (audit Dec 22, 2026)    HOW TO APPLY: add this whole block as a NEW <style> element at the very    end of <head> in index.html, AFTER all existing <style> blocks.    Sizing/spacing only. Desktop rendering is not touched.    ===================================================================== */  @media (max-width:640px){   /* Top bar measured 243px tall at 390px: brand block, 7 nav links and      the status pill wrapped into a tall stack. Trim the padding/gaps and      put the nav links on ONE scrollable row (same links, same order). */   .topbar-inner{padding:8px 12px;gap:8px}   .topnav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;scrollbar-width:none}   .topnav::-webkit-scrollbar{display:none}   /* Nav links measured 36px tall — pad to the 44px tap standard. */   .topnav a{min-height:44px;display:inline-flex;align-items:center;flex:none} } </style> </head>
 <body>
 
 <header class="topbar">

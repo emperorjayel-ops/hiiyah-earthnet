@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="HIIYAH" />
+<meta name="theme-color" content="#0e5b4f" />
+<style>
+.ops-install-card{border:1px solid rgba(140,140,140,.4);border-radius:14px;padding:16px 18px;margin:14px 0;text-align:left}
+.ops-install-current{outline:2px solid #c9a227;outline-offset:2px}
+.ops-install-btn{font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;border:0;background:#c9a227;color:#14100a;cursor:pointer;margin:4px 0 10px}
+.ops-install-note{opacity:.78;font-size:.93em}
+</style>
+<title>HIIYAH | Free Voice Calls, Video Calls &amp; Conference Calls — Telecom &amp; EarthNet</title>
+<meta name="description" content="HIIYAH is the telecom app of Omni-Present Solutions: free app-to-app voice calls, video calls and conference calls over the internet, plus telecom services and EarthNet hubs run from Fort Valley, Georgia. Calls run on open-source WebRTC (Jitsi Meet)." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1ea;
+    --bg-2:#ece7db;
+    --surface:#fffdf8;
+    --surface-2:#f8f4ea;
+    --ink:#1a2220;
+    --ink-2:#3d4a46;
+    --muted:#6b7a75;
+    --line:#d8d0bf;
+    --line-strong:#bdb29a;
+    --teal:#0e5b4f;
+    --teal-bright:#12806e;
+    --teal-soft:#dcebe4;
+    --amber:#c07a12;
+    --amber-soft:#f7e8c9;
+    --red:#b3402e;
+    --green:#1d7a3a;
+    --radius:14px;
+    --radius-sm:9px;
+    --shadow:0 1px 2px rgba(26,34,32,.06),0 8px 24px rgba(26,34,32,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101613;
+      --bg-2:#0c100e;
+      --surface:#171e1b;
+      --surface-2:#1c2421;
+      --ink:#eef2ee;
+      --ink-2:#c3cec8;
+      --muted:#8fa099;
+      --line:#2b3632;
+      --line-strong:#3d4d47;
+      --teal:#3ec9ae;
+      --teal-bright:#5adbbf;
+      --teal-soft:#1d332c;
+      --amber:#e8a83e;
+      --amber-soft:#3a2f18;
+      --green:#5bc47a;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal)}
+  button{font:inherit;cursor:pointer}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1180px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{
+    width:38px;height:38px;flex:0 0 38px;border-radius:9px;
+    background:var(--teal);color:#fff;
+    display:grid;place-items:center;
+  }
+  .brand-mark svg{width:22px;height:22px}
+  .brand-text{line-height:1.15}
+  .brand-name{font-weight:700;letter-spacing:.06em;font-size:15px}
+  .brand-sub{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+  .topnav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .topnav a{
+    text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500;
+    padding:7px 12px;border-radius:999px;
+  }
+  .topnav a:hover{background:var(--surface-2);color:var(--ink)}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;
+    border:1px solid var(--line-strong);border-radius:999px;padding:6px 11px;
+    background:var(--surface);color:var(--ink-2);white-space:nowrap;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:0 0 8px}
+  .dot.live{background:var(--green)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
+  .hero{padding:34px 0 8px;max-width:760px}
+  .hero h1{
+    font-family:"IBM Plex Serif",Georgia,serif;
+    font-size:clamp(30px,4.6vw,44px);line-height:1.08;margin:0 0 12px;font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .hero p{margin:0;color:var(--ink-2);font-size:17px;max-width:62ch}
+  .hero-meta{
+    margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+  }
+  .hero-meta span{
+    border:1px solid var(--line);background:var(--surface);
+    padding:6px 10px;border-radius:999px;color:var(--ink-2);
+  }
+
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:22px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;
+  }
+  .card h2{
+    font-size:13px;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--teal);margin:0 0 4px;font-weight:700;
+  }
+  .card h3{margin:0 0 6px;font-size:19px;line-height:1.25}
+  .card p{color:var(--ink-2)}
+  .span-8{grid-column:span 8}.span-4{grid-column:span 4}
+  .span-6{grid-column:span 6}.span-12{grid-column:span 12}
+  @media (max-width:900px){.span-8,.span-4,.span-6{grid-column:span 12}}
+
+  /* signal visual */
+  .signal-box{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:16px;margin-top:14px;
+  }
+  .signal-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .signal-title{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  .signal-value{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:64px;margin-top:12px}
+  .bars i{
+    flex:1;background:var(--teal);border-radius:3px 3px 0 0;min-height:6px;
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .bars i:nth-child(3n){background:var(--teal-bright)}
+  .bars i:nth-child(4n){background:var(--amber)}
+  @keyframes pulse{0%,100%{transform:scaleY(.82)}50%{transform:scaleY(1)}}
+  @media (prefers-reduced-motion: reduce){
+    .bars i{animation:none}
+    html{scroll-behavior:auto}
+  }
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
+  .legend b{color:var(--ink-2);font-weight:600}
+
+  /* module rows */
+  .module-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+  .module-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:13px 0;border-top:1px solid var(--line);
+  }
+  .module-list li:first-child{border-top:0;padding-top:2px}
+  .mod-ic{
+    width:36px;height:36px;flex:0 0 36px;border-radius:8px;
+    background:var(--teal-soft);color:var(--teal);
+    display:grid;place-items:center;
+  }
+  .mod-ic svg{width:19px;height:19px}
+  .mod-body{flex:1;min-width:0}
+  .mod-name{font-weight:600;font-size:15px}
+  .mod-desc{font-size:13.5px;color:var(--muted);margin-top:1px}
+  .mod-state{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+    padding:4px 8px;border-radius:999px;white-space:nowrap;margin-top:2px;
+  }
+  .state-ready{background:var(--teal-soft);color:var(--teal)}
+  .state-standby{background:var(--amber-soft);color:var(--amber)}
+
+  /* service picker */
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  @media (max-width:560px){.svc-grid{grid-template-columns:1fr}}
+  .svc{
+    text-align:left;background:var(--surface-2);border:1.5px solid var(--line);
+    border-radius:var(--radius-sm);padding:14px;color:var(--ink);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .svc:hover{border-color:var(--line-strong)}
+  .svc[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+  .svc-name{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:8px}
+  .svc-name svg{width:18px;height:18px;color:var(--teal);flex:0 0 18px}
+  .svc-tag{font-size:13px;color:var(--muted);margin-top:3px}
+  .detail{
+    margin-top:14px;border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:16px;background:var(--surface);
+  }
+  .detail h3{font-size:17px}
+  .detail ul{margin:10px 0 0;padding-left:19px;color:var(--ink-2)}
+  .detail li{margin:4px 0}
+  .detail .covers{font-size:14px;color:var(--ink-2);margin:6px 0 0}
+
+  /* hubs */
+  .hub-list{list-style:none;margin:12px 0 0;padding:0}
+  .hub-list li{
+    display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line);
+  }
+  .hub-list li:first-child{border-top:0}
+  .hub-pin{
+    width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;
+  }
+  .pin-hq{background:var(--teal);color:#fff}
+  .pin-set{background:var(--teal-soft);color:var(--teal)}
+  .pin-open{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line-strong)}
+  .hub-name{font-weight:600;font-size:14.5px}
+  .hub-role{font-size:12.5px;color:var(--muted)}
+  .hub-tag{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);white-space:nowrap}
+
+  /* console form */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+  @media (max-width:760px){.form-grid{grid-template-columns:1fr}}
+  label.field{display:block}
+  label.field span{
+    display:block;font-size:12.5px;font-weight:600;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+  }
+  select,input[type="text"]{
+    width:100%;font:inherit;color:var(--ink);
+    background:var(--surface-2);border:1px solid var(--line-strong);
+    border-radius:var(--radius-sm);padding:11px 12px;min-height:46px;
+  }
+  select:focus,input:focus,button:focus-visible,a:focus-visible{
+    outline:2px solid var(--teal);outline-offset:2px;
+  }
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn{
+    border-radius:999px;padding:11px 18px;font-weight:600;font-size:14.5px;
+    border:1.5px solid var(--teal);background:var(--teal);color:#fff;min-height:46px;
+  }
+  .btn:hover{background:var(--teal-bright);border-color:var(--teal-bright)}
+  .btn.ghost{background:transparent;color:var(--teal)}
+  .btn.ghost:hover{background:var(--teal-soft)}
+  .summary{
+    margin-top:16px;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:var(--radius-sm);padding:16px;
+    font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.7;
+    white-space:pre-wrap;word-break:break-word;color:var(--ink);
+  }
+  .summary:empty{display:none}
+  .note{font-size:13.5px;color:var(--muted);margin-top:12px}
+
+  /* steps */
+  .steps{list-style:none;counter-reset:step;margin:14px 0 0;padding:0;display:grid;gap:12px}
+  .steps li{display:flex;gap:12px;align-items:flex-start}
+  .steps .n{
+    counter-increment:step;flex:0 0 28px;width:28px;height:28px;border-radius:50%;
+    background:var(--teal);color:#fff;display:grid;place-items:center;
+    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;margin-top:1px;
+  }
+  .steps .n::before{content:counter(step)}
+  .steps b{display:block;font-size:15px}
+  .steps span{font-size:13.5px;color:var(--muted)}
+
+  /* page layout: sidebar + main column */
+  .layout{display:grid;grid-template-columns:336px minmax(0,1fr);gap:16px;margin-top:22px;align-items:start}
+  @media (max-width:980px){.layout{grid-template-columns:1fr}}
+  .sidebar{position:sticky;top:78px}
+  @media (max-width:980px){.sidebar{position:static}}
+  .main-col{min-width:0}
+  .main-col .grid{margin-top:0}
+
+  /* connections page: app list, toggles, detail, mesh */
+  .app-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+  .app-row{
+    display:flex;gap:10px;align-items:center;width:100%;
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--radius-sm);
+    padding:11px 12px;color:var(--ink);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .app-row:hover{border-color:var(--line-strong)}
+  .app-row.selected{border-color:var(--teal);background:var(--teal-soft)}
+  .app-main{
+    flex:1;min-width:0;display:flex;gap:11px;align-items:center;
+    background:none;border:0;padding:0;text-align:left;color:inherit;
+  }
+  .app-ic{
+    width:38px;height:38px;flex:0 0 38px;border-radius:9px;
+    background:var(--teal);color:#fff;display:grid;place-items:center;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.02em;
+  }
+  .app-ic.alt{background:var(--surface);color:var(--teal);border:1.5px solid var(--teal)}
+  .app-body{flex:1;min-width:0}
+  .app-name{font-weight:700;font-size:15px;line-height:1.25}
+  .app-domain{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+  .app-here{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+    background:var(--teal);color:#fff;padding:4px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .bridge-btn{
+    flex:0 0 auto;border-radius:999px;padding:8px 13px;font-weight:600;font-size:13px;
+    border:1.5px solid var(--teal);background:transparent;color:var(--teal);min-height:38px;white-space:nowrap;
+  }
+  .bridge-btn:hover{background:var(--teal-soft)}
+  .bridge-btn.on{background:var(--teal);color:#fff}
+  .bridge-btn.on:hover{background:var(--teal-bright);border-color:var(--teal-bright)}
+  .bridge-detail{
+    margin-top:14px;
+    border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:16px;background:var(--surface);
+  }
+  .bridge-detail h3{font-size:17px}
+  .bridge-detail .covers{font-size:14px;color:var(--ink-2);margin:6px 0 0}
+  .way{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .way b{display:block;font-size:14px}
+  .way span{font-size:13.5px;color:var(--muted)}
+  .mesh-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .mesh-chips span{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;
+    border:1px solid var(--line-strong);border-radius:999px;padding:4px 9px;color:var(--ink-2);
+    background:var(--surface-2);
+  }
+  .mesh-status{
+    margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    color:var(--ink-2);display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .mesh-svg{width:100%;max-width:280px;height:auto;display:block;margin:10px auto 0}
+  .mesh-svg line{stroke:var(--line-strong);stroke-width:1.2;transition:stroke .2s ease}
+  .mesh-svg line.live{stroke:var(--teal);stroke-width:2.2}
+  .mesh-svg circle{fill:var(--surface);stroke:var(--teal);stroke-width:1.6;transition:fill .2s ease}
+  .mesh-svg circle.on{fill:var(--teal-soft)}
+  .mesh-svg .hub-node{fill:var(--teal)}
+  .mesh-svg text{font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:600;fill:var(--ink-2);text-anchor:middle}
+  @media (prefers-reduced-motion: reduce){.mesh-svg line,.mesh-svg circle{transition:none}}
+
+  /* ---------- dedicated pages (router) ---------- */
+  .page{display:none}
+  .page.active{display:block}
+  .page.card{margin-top:22px}
+  .topnav a[aria-current="page"]{background:var(--teal);color:#fff}
+  a.btn{display:inline-block;text-decoration:none;text-align:center;line-height:1.3}
+  a.brand{text-decoration:none;color:inherit}
+  .page-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .back-to-top{
+    position:fixed;right:16px;bottom:16px;z-index:40;
+    border:1.5px solid var(--teal);background:var(--teal);color:#fff;
+    border-radius:999px;padding:11px 16px;font-weight:600;font-size:14px;min-height:46px;
+    box-shadow:var(--shadow);
+  }
+  .back-to-top:hover{background:var(--teal-bright);border-color:var(--teal-bright)}
+  .back-to-top[hidden]{display:none}
+
+  footer{
+    border-top:1px solid var(--line);margin-top:34px;padding-top:20px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);
+  }
+  footer .f-brand{font-weight:600;color:var(--ink-2)}
+  footer nav{display:flex;gap:14px;flex-wrap:wrap}
+  footer nav a{color:var(--muted);text-decoration:none}
+  footer nav a:hover{color:var(--teal);text-decoration:underline}
+  .conn-block{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .conn-block:first-of-type{border-top:0;padding-top:4px}
+
+  /* ---------- calls / comms layer (2026-12-06) ---------- */
+  .call-frame-wrap{background:#0b100e;border-radius:var(--radius-sm);overflow:hidden;margin-top:14px}
+  #jitsiMount{width:100%;height:520px}
+  #jitsiMount iframe{width:100%!important;height:100%!important;border:0;display:block}
+  @media (max-width:640px){#jitsiMount{height:62vh}}
+  .avatar-disc{width:72px;height:72px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:26px;overflow:hidden;flex:0 0 72px}
+  .avatar-disc img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar-disc.small{width:44px;height:44px;font-size:17px;flex-basis:44px}
+  .profile-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .call-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  @media (max-width:640px){.call-actions{grid-template-columns:1fr}}
+  .call-opt{text-align:left;background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:14px;color:var(--ink)}
+  .call-opt:hover{border-color:var(--teal)}
+  .call-opt b{display:block;font-size:15.5px}
+  .call-opt span{font-size:13px;color:var(--muted)}
+  .room-code{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;word-break:break-all}
+  /* ---------- dial pad + messages (2026-12-11) ---------- */
+  .msg-media{max-width:100%;border-radius:var(--radius-sm);margin-top:8px}
+  .msg-item{border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;background:var(--surface-2)}
+  .msg-item .meta{font-size:12.5px;color:var(--muted)}
+  .rec-on{border-color:#b3261e !important;color:#b3261e !important}
+  .dial-display{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600;letter-spacing:2px;text-align:center;background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:14px 10px;min-height:60px;word-break:break-all;color:var(--ink)}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:14px auto 0}
+  .pad button{font:inherit;font-size:19px;font-weight:600;padding:13px 0;background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--radius-sm);color:var(--ink);cursor:pointer}
+  .pad button:hover{border-color:var(--teal)}
+  .pad button:active{background:var(--teal-soft)}
+  .dial-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:320px;margin:14px auto 0}
+  @media (max-width:640px){.dial-actions{grid-template-columns:1fr}}
+  .muse-tile{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--line-strong);border-radius:var(--radius-sm);padding:14px;margin-top:14px;background:var(--surface-2)}
+  .muse-tile.on{border-style:solid;border-color:var(--teal);background:var(--teal-soft)}
+  textarea.ta{width:100%;font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:11px 12px;min-height:70px}
+  .recent-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  .recent-list a{font-family:"IBM Plex Mono",monospace;font-size:13px}
+  .switch-row{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink-2);margin-top:12px}
+  .switch-row input{margin-top:4px}
+  .conn-block h3{margin-bottom:6px}
+  .share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+  /* ---------- polish pass 2026-12-06 (visual/UX only; comms layer untouched) ---------- */
+  .btn,.svc,.app-row,.bridge-btn{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+  .btn:active{transform:translateY(1px)}
+  .card{transition:border-color .2s ease,box-shadow .2s ease}
+  /* first-screen hero: layered depth — deep teal field, signal rings, world-arc glow */
+  .hero{
+    position:relative;max-width:none;margin-top:22px;overflow:hidden;
+    padding:clamp(30px,5vw,54px) clamp(20px,4.5vw,52px) clamp(26px,4vw,44px);
+    border:1px solid var(--teal);border-radius:calc(var(--radius) + 6px);
+    background:
+      radial-gradient(560px 300px at 88% -40px, rgba(200,164,60,.20), transparent 62%),
+      radial-gradient(720px 420px at -10% 118%, rgba(18,128,110,.34), transparent 60%),
+      linear-gradient(135deg,#0a3d34 0%, var(--teal) 58%, #0a4a3e 100%);
+    color:#f2f7f3;box-shadow:0 18px 44px rgba(10,50,42,.28);
+  }
+  .hero::before,.hero::after{content:"";position:absolute;border:1.5px solid rgba(255,255,255,.16);border-radius:50%;pointer-events:none}
+  .hero::before{width:430px;height:430px;right:-150px;top:-190px;box-shadow:0 0 0 34px rgba(255,255,255,.05),0 0 0 78px rgba(255,255,255,.03)}
+  .hero::after{width:230px;height:230px;left:-90px;bottom:-130px}
+  .hero h1{color:#fff;font-size:clamp(34px,5.6vw,56px);max-width:16ch;position:relative;z-index:1}
+  .hero h1 .gold{color:#eec95c}
+  .hero p{color:#d9e8df;position:relative;z-index:1}
+  .hero .eyebrow-line{position:relative;z-index:1;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.22em;color:#eec95c;margin:0 0 14px}
+  .hero-meta{position:relative;z-index:1}
+  .hero-meta span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#eaf3ec}
+  .hero .page-actions{position:relative;z-index:1;margin-top:24px;align-items:center}
+  .hero .btn{background:#eec95c;border-color:#eec95c;color:#231a02;font-size:16px;padding:14px 26px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  .hero .btn:hover{background:#f6da7e;border-color:#f6da7e}
+  .hero .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.55);color:#fff;box-shadow:none;font-size:14.5px;padding:11px 18px}
+  .hero .btn.ghost:hover{background:rgba(255,255,255,.16)}
+  .hero .cta-note{position:relative;z-index:1;margin:12px 0 0;font-size:13.5px;color:#cfe2d5}
+  /* home feature cards */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  @media (max-width:900px){.feat-grid{grid-template-columns:1fr}}
+  .feat{display:block;text-decoration:none;color:inherit}
+  .feat:hover{border-color:var(--teal);box-shadow:0 12px 30px rgba(26,34,32,.13);transform:translateY(-2px)}
+  .feat .mod-ic{width:44px;height:44px;flex-basis:44px;border-radius:11px;margin-bottom:12px}
+  .feat .mod-ic svg{width:23px;height:23px}
+  .feat h3{font-size:18px}
+  .feat p{margin:0;font-size:14.5px}
+  .feat .go{display:inline-block;margin-top:12px;font-weight:700;color:var(--teal);font-size:14px}
+  @keyframes riseIn{from{opacity:.88;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hero{animation:riseIn .55s ease both}
+  .feat-grid .feat{animation:riseIn .55s ease both}
+  .feat-grid .feat:nth-child(2){animation-delay:.08s}
+  .feat-grid .feat:nth-child(3){animation-delay:.16s}
+  @media (prefers-reduced-motion: reduce){
+    .hero,.feat-grid .feat{animation:none}
+    .btn,.svc,.app-row,.bridge-btn,.card,.feat{transition:none}
+    .feat:hover{transform:none}
+  }
+  /* ---------- phones page (2026-12-20) ---------- */
+  .phone-hero-img{width:100%;height:auto;display:block;border-radius:var(--radius-sm);margin-top:14px}
+  .phone-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media (max-width:900px){.phone-grid{grid-template-columns:1fr}}
+  .phone-tile{border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:14px;background:var(--surface-2)}
+  .phone-tile img{width:100%;height:auto;display:block;border-radius:var(--radius-sm)}
+  .phone-tile h4{margin:12px 0 4px;font-size:16px}
+  .phone-tile p{margin:0;font-size:14px}
+</style>
+<link rel="canonical" href="https://emperorjayel-ops.github.io/hiiyah-earthnet/" />
+<meta property="og:title" content="HIIYAH | Free Voice Calls, Video Calls &amp; Conference Calls — Telecom &amp; EarthNet" />
+<meta property="og:description" content="HIIYAH is the telecom app of Omni-Present Solutions: free app-to-app voice calls, video calls and conference calls over the internet, plus telecom services and EarthNet hubs run from Fort Valley, Georgia. Calls run on open-source WebRTC (Jitsi Meet)." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://emperorjayel-ops.github.io/hiiyah-earthnet/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="HIIYAH | Free Voice Calls, Video Calls &amp; Conference Calls — Telecom &amp; EarthNet" />
+<meta name="twitter:description" content="HIIYAH is the telecom app of Omni-Present Solutions: free app-to-app voice calls, video calls and conference calls over the internet, plus telecom services and EarthNet hubs run from Fort Valley, Georgia. Calls run on open-source WebRTC (Jitsi Meet)." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HIIYAH", "description": "HIIYAH is the telecom app of Omni-Present Solutions: free app-to-app voice calls, video calls and conference calls over the internet, plus telecom services and EarthNet hubs run from Fort Valley, Georgia. Calls run on open-source WebRTC (Jitsi Meet).", "applicationCategory": "CommunicationApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Omni-Present Solutions, Inc."}, "url": "https://emperorjayel-ops.github.io/hiiyah-earthnet/"}</script>
+
+<style>
+#hiiyah-gate{padding:26px 0 10px}
+html.hiiyah-locked body>*:not(#hiiyah-gate){display:none!important}
+#hiiyah-gate .field select{width:100%}
+</style>
+<script>if(window.location.hash.indexOf('#/')!==0){history.replaceState(null,'','#/rooms');}</script>
+</head>
+<body>
+
+<div id="hiiyah-gate" hidden>
+  <div class="wrap">
+    <section class="card" aria-labelledby="gate-h">
+      <p class="eyebrow-line">HIIYAH TELECOM · EARTHNET</p>
+      <h2 id="gate-h">Welcome to HIIYAH</h2>
+      <h3>A free account is required to use HIIYAH</h3>
+      <p style="margin:0;font-size:14.5px">Sign up or sign in to open the app. Your account is stored on this device only (this browser's local storage) — there is no server account.</p>
+
+      <form id="gateSignupForm" style="margin-top:16px">
+        <h3>Sign up — Free Member</h3>
+        <div class="form-grid">
+          <label class="field"><span>Your full name</span>
+            <input type="text" id="gateSuName" autocomplete="name" required /></label>
+          <label class="field"><span>Email</span>
+            <input type="email" id="gateSuEmail" autocomplete="email" required /></label>
+          <label class="field"><span>Password</span>
+            <input type="password" id="gateSuPassword" autocomplete="new-password" required /></label>
+          <label class="field"><span>Plan</span>
+            <select id="gateSuPlan">
+              <option value="Free Member" selected>Free Member</option>
+              <option value="Lease">Lease</option>
+              <option value="Paid">Paid</option>
+            </select></label>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn">Sign up</button>
+          <button type="button" class="btn ghost" id="gateShowSignin">I already have an account — Sign in</button>
+        </div>
+      </form>
+
+      <form id="gateSigninForm" style="margin-top:16px" hidden>
+        <h3>Sign in</h3>
+        <div class="form-grid">
+          <label class="field"><span>Email</span>
+            <input type="email" id="gateSiEmail" autocomplete="email" required /></label>
+          <label class="field"><span>Password</span>
+            <input type="password" id="gateSiPassword" autocomplete="current-password" required /></label>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn">Sign in</button>
+          <button type="button" class="btn ghost" id="gateShowSignup">New to HIIYAH — Sign up</button>
+        </div>
+      </form>
+      <p class="note" id="gateMsg" role="status"></p>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  var acct = null;
+  try { acct = JSON.parse(localStorage.getItem('hiiyah_account_v1') || 'null'); } catch(e){}
+  var sess = null;
+  try { sess = localStorage.getItem('hiiyah_session_v1'); } catch(e){}
+  if (!(acct && sess && sess === acct.email)) {
+    document.documentElement.classList.add('hiiyah-locked');
+    var g = document.getElementById('hiiyah-gate');
+    if (g) g.hidden = false;
+  }
+})();
+</script>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html#/home" aria-label="HIIYAH Telecom / EarthNet — home page">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.8 4.8a10.2 10.2 0 0 0 0 14.4M19.2 4.8a10.2 10.2 0 0 1 0 14.4"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">HIIYAH TELECOM</div>
+        <div class="brand-sub">EarthNet Interface</div>
+      </div>
+    </a>
+    <nav class="topnav" aria-label="Pages">
+      <a href="index.html#/home" data-nav="home">Home</a>
+      <a href="network.html#/network" data-nav="network">Network</a>
+      <a href="apps.html#/apps" data-nav="apps">Apps</a>
+      <a href="services.html#/services" data-nav="services">Services</a>
+      <a href="phones.html#/phones" data-nav="phones">Phones</a>
+      <a href="hubs.html#/hubs" data-nav="hubs">Hubs</a>
+      <a href="calls.html#/calls" data-nav="calls">Calls</a>
+      <a href="rooms.html#/rooms" data-nav="rooms">Rooms</a>
+      <a href="messages.html#/messages" data-nav="messages">Messages</a>
+      <a href="inbox.html#/inbox" data-nav="inbox">Inbox</a>
+      <a href="console.html#/console" data-nav="console">Console</a>
+      <a href="connections.html#/connections" data-nav="connections">Connections</a>
+      <a href="membership.html#/membership" data-nav="membership">Membership</a>
+      <a href="goddess.html#/goddess" data-nav="goddess">Goddess</a>
+        <a href="install.html#/install" data-nav="install">Install</a>
+
+      <a href="index.html" id="hiiyah-sign-out">Sign Out</a>
+    </nav>
+    <span class="status-pill"><span class="dot" aria-hidden="true"></span>STEP 1 · INTERFACE</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="card page" data-page="rooms" id="page-rooms" aria-labelledby="rooms-h">
+      <h2 id="rooms-h">Rooms</h2>
+      <div class="detail">
+        <h3>Dial a room code</h3>
+        <p class="covers">Dial any code on the pad and press Call — your call opens a live room. Give the same code to the person you are calling: when they dial it and press Call on their HIIYAH, you are both in the same room, talking — the same way a phone number puts two people on one call.</p>
+        <div class="dial-display" id="roomDialDisplay" aria-live="polite">—</div>
+        <div class="pad" role="group" aria-label="Room code dial pad">
+          <button type="button" data-rdigit="1">1</button><button type="button" data-rdigit="2">2</button><button type="button" data-rdigit="3">3</button>
+          <button type="button" data-rdigit="4">4</button><button type="button" data-rdigit="5">5</button><button type="button" data-rdigit="6">6</button>
+          <button type="button" data-rdigit="7">7</button><button type="button" data-rdigit="8">8</button><button type="button" data-rdigit="9">9</button>
+          <button type="button" data-rdigit="*">*</button><button type="button" data-rdigit="0">0</button><button type="button" id="roomDialClear" aria-label="Delete the last digit">⌫</button>
+        </div>
+        <div class="dial-actions">
+          <button type="button" class="btn" id="roomDialVoice">Voice Call</button>
+          <button type="button" class="btn" id="roomDialVideo">Video Call</button>
+        </div>
+        <p class="note" id="roomDialMsg" role="status"></p>
+      </div>
+      <div class="detail">
+        <h3>No answer? Leave a message</h3>
+        <p class="covers">Calling on HIIYAH is app-to-app: both people have to be on HIIYAH for a call to go through — if they are not there, it just rings. When nobody picks up, leave them a message instead: a voice message, a video message, a text, a picture, a video, or a file. Messages have their own page:</p>
+        <div class="btn-row">
+          <a class="btn" href="messages.html#/messages">Messages →</a>
+        </div>
+      </div>
+      <div class="detail" id="recentBox">
+        <h3>Recent rooms on this device</h3>
+        <ul class="recent-list" id="recentList"></ul>
+        <p class="note" id="recentEmpty">No rooms yet on this device.</p>
+      </div>
+  </section>
+
+  <footer>
+    <span><span class="f-brand">HIIYAH Telecom / EarthNet</span> · Fort Valley, Georgia</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <span>&copy; OMNI-PRESENT SOLUTIONS, INC. · All rights reserved</span>
+    <span>© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</span>
+    <span>Created by OPS' Broker</span>
+  </footer>
+
+</div>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" hidden>&uarr; Back to top</button>
+
+<script>
+  var SERVICES = {
+    voice: {
+      name: "Voice Lines",
+      covers: "Telephone service for a site: desk phones and softphones, a main number with call routing, voicemail, and internal extensions between rooms and buildings.",
+      points: [
+        "Main number + direct lines for each office",
+        "Call routing — reception, departments, after-hours voicemail",
+        "Works over the same connection as your data service",
+        "Best first service for a new headquarters or school office"
+      ]
+    },
+    broadband: {
+      name: "Broadband Internet",
+      covers: "High-speed internet access for a site or campus: browsing, email, cloud tools, video calls, and the connection every other service rides on.",
+      points: [
+        "One connection sized for a single site or a whole campus",
+        "Supports classrooms, offices, and media / video work",
+        "Pairs with wireless coverage to reach every room",
+        "Sized in the console as Standard, Campus, or Backbone"
+      ]
+    },
+    private: {
+      name: "Private Site Links",
+      covers: "Direct, private connections between two or more of your own locations — for example, headquarters in Fort Valley linked to a plant, a school, or another hub — so site-to-site traffic stays on your own network.",
+      points: [
+        "Hub-to-hub and site-to-site private paths",
+        "Keeps internal traffic off the public internet",
+        "Foundation for shared files, phones, and systems across sites",
+        "Runs over the EarthNet backbone between hubs"
+      ]
+    },
+    wireless: {
+      name: "Wireless Coverage",
+      covers: "Wi-Fi coverage planned across buildings and grounds: access points placed so staff, students, and visitors stay connected as they move around a site.",
+      points: [
+        "Coverage for classrooms, offices, halls, and yards",
+        "Separate networks for staff and guests",
+        "Rides on the site's broadband or private link",
+        "Planned per building — add areas as the site grows"
+      ]
+    }
+  };
+
+  var detail = document.getElementById('svcDetail');
+  var svcButtons = Array.prototype.slice.call(document.querySelectorAll('.svc'));
+
+  function showService(key){
+    var s = SERVICES[key];
+    if(!s) return;
+    svcButtons.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-svc') === key ? 'true' : 'false');
+    });
+    var html = '<h3>' + s.name + '</h3><p class="covers">' + s.covers + '</p><ul>';
+    s.points.forEach(function(p){ html += '<li>' + p + '</li>'; });
+    html += '</ul>';
+    if (detail) detail.innerHTML = html;
+    // keep console service in sync
+    var sel = document.getElementById('fService');
+    for (var i = 0; sel && i < sel.options.length; i++){
+      if (sel.options[i].value === s.name){ sel.selectedIndex = i; break; }
+    }
+  }
+  svcButtons.forEach(function(b){
+    b.addEventListener('click', function(){ showService(b.getAttribute('data-svc')); });
+  });
+  showService('voice');
+
+  // ---- console ----
+  var form = document.getElementById('reqForm');
+  var out = document.getElementById('summaryOut');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyNote = document.getElementById('copyNote');
+  var lastSummary = '';
+
+  if (form) form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var service = document.getElementById('fService').value;
+    var hub = document.getElementById('fHub').value;
+    var tier = document.getElementById('fTier').value;
+    var site = document.getElementById('fSite').value.trim();
+    var lines = [
+      'EARTHNET CONNECTION REQUEST',
+      '---------------------------',
+      'Service:  ' + service,
+      'Hub:      ' + hub,
+      'Size:     ' + tier,
+      'Site:     ' + (site ? site : '(name to be added)'),
+      'Network:  HIIYAH Telecom / EarthNet',
+      'Base:     Fort Valley, Georgia — Headquarters'
+    ];
+    lastSummary = lines.join('\n');
+    out.textContent = lastSummary;
+    copyBtn.disabled = false;
+    copyNote.textContent = 'Summary ready — copy it or leave it here while you work.';
+  });
+
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    if(!lastSummary) return;
+    function done(){ copyNote.textContent = 'Copied. You can paste the summary into a message or document.'; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = lastSummary;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(err){ copyNote.textContent = 'Copy did not work here — select the summary text and copy it by hand.'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  // ---- app bridge ----
+  var APPS = [
+    {
+      key: 'hiyaa', mark: 'HI', name: 'HIIYAH Telecom / EarthNet', domain: 'this app — you are here',
+      what: 'The telecom and EarthNet interface you are standing in: voice, broadband, private links, and wireless, run from Fort Valley headquarters.',
+      here: true
+    },
+    {
+      key: 'excalibur', mark: 'EX', name: 'Excalibur Line', domain: 'excaliburline.token',
+      what: 'The elevated Excalibur Line — the rail network headquartered in Fort Valley, Georgia. Also held: excaliburline.metaverse, .hodl, and .satoshi.'
+    },
+    {
+      key: 'finswap', mark: 'FS', name: 'FinSwap', domain: 'finswap.token',
+      what: 'The exchange app — members buy, sell, exchange, and trade, priced in the currencies and gold. Also held: finswap.metaverse, .hodl, and .satoshi.'
+    },
+    {
+      key: 'dominion', mark: 'DN', name: 'Dominion Network', domain: 'dominionnetwork.metaverse',
+      what: 'The Dominion Network, being built in partnership with the CEO Network, with a stated reach goal of 134 countries including the U.S. Also held: dominionnetwork.token, .hodl, and .satoshi.'
+    },
+    {
+      key: 'godseye', mark: 'GE', name: "PMIGodsEye — God's Eye", domain: 'pmigodseye.genesis',
+      what: "God's Eye, on its own genesis domain — the family's member and scholarship app."
+    }
+  ];
+  var bridges = {}; // key -> true when that app's bridge is switched on
+  var selectedApp = 'excalibur';
+  var appList = document.getElementById('appList');
+  var appDetail = document.getElementById('appDetail');
+  var meshStatus = document.getElementById('meshStatus');
+  var meshDot = document.getElementById('meshDot');
+
+  function renderAppList(){
+    appList.innerHTML = '';
+    APPS.forEach(function(app){
+      var li = document.createElement('li');
+      var row = document.createElement('div');
+      row.className = 'app-row' + (app.key === selectedApp ? ' selected' : '');
+
+      var main = document.createElement('button');
+      main.type = 'button';
+      main.className = 'app-main';
+      main.setAttribute('aria-pressed', app.key === selectedApp ? 'true' : 'false');
+      main.setAttribute('aria-label', 'Show the connection for ' + app.name);
+      main.innerHTML = '<span class="app-ic' + (app.here ? '' : ' alt') + '" aria-hidden="true">' + app.mark + '</span>' +
+        '<span class="app-body"><span class="app-name">' + app.name + '</span><br>' +
+        '<span class="app-domain">' + app.domain + '</span></span>';
+      main.addEventListener('click', function(){ selectedApp = app.key; renderBridge(); });
+      row.appendChild(main);
+
+      if (app.here){
+        var pill = document.createElement('span');
+        pill.className = 'app-here';
+        pill.textContent = 'YOU ARE HERE';
+        row.appendChild(pill);
+      } else {
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'bridge-btn' + (bridges[app.key] ? ' on' : '');
+        toggle.setAttribute('aria-pressed', bridges[app.key] ? 'true' : 'false');
+        toggle.setAttribute('aria-label', (bridges[app.key] ? 'Disconnect ' : 'Connect ') + app.name);
+        toggle.textContent = bridges[app.key] ? 'Connected' : 'Connect';
+        toggle.addEventListener('click', function(){
+          bridges[app.key] = !bridges[app.key];
+          selectedApp = app.key;
+          renderBridge();
+        });
+        row.appendChild(toggle);
+      }
+      li.appendChild(row);
+      appList.appendChild(li);
+    });
+  }
+
+  function renderAppDetail(){
+    var app = null;
+    APPS.forEach(function(a){ if (a.key === selectedApp) app = a; });
+    if (!app) return;
+    var others = APPS.filter(function(a){ return a.key !== app.key; });
+    var chips = '';
+    others.forEach(function(o){
+      chips += '<span>' + app.name.split(' — ')[0].split(' / ')[0] + ' ↔ ' + o.name.split(' — ')[0].split(' / ')[0] + '</span>';
+    });
+    var html = '<h3>' + app.name + '</h3>' +
+      '<p class="covers mono" style="font-family:\'IBM Plex Mono\',monospace;font-size:12.5px;color:var(--muted)">' + app.domain + '</p>' +
+      '<p class="covers">' + app.what + '</p>';
+    if (app.here){
+      html += '<div class="way"><b>This is the app you are in</b><span>Every other app in the family links into this interface from this page, and this interface links back out to each of them.</span></div>';
+    } else {
+      html += '<div class="way"><b>Link status — ' + (bridges[app.key] ? 'on' : 'off') + '</b><span>' +
+        (bridges[app.key]
+          ? 'The two-way link between HIIYAH Telecom / EarthNet and ' + app.name + ' is open.'
+          : 'Tap Connect on ' + app.name + ' above to open its two-way link.') + '</span></div>' +
+        '<div class="way"><b>You on their app</b><span>HIIYAH Telecom / EarthNet shows up inside ' + app.name + ' — your services, reachable without leaving their app.</span></div>' +
+        '<div class="way"><b>Them on your app</b><span>' + app.name + ' shows up right here inside HIIYAH Telecom / EarthNet, on this Connections page.</span></div>';
+    }
+    html += '<div class="way"><b>Linked to every other app</b><span>No app stands alone — each one connects to all the rest:</span>' +
+      '<div class="mesh-chips">' + chips + '</div></div>';
+    appDetail.innerHTML = html;
+  }
+
+  function renderMeshStatus(){
+    var on = Object.keys(bridges).filter(function(k){ return bridges[k]; }).length;
+    var total = APPS.length - 1;
+    if (on === 0){
+      meshStatus.textContent = 'No links switched on yet — connect an app to open its two-way link.';
+      meshDot.classList.remove('live');
+    } else if (on === total){
+      meshStatus.textContent = 'All ' + total + ' links on — every app reaches every app.';
+      meshDot.classList.add('live');
+    } else {
+      meshStatus.textContent = on + ' of ' + total + ' links on.';
+      meshDot.classList.add('live');
+    }
+  }
+
+  function appOn(key){ return key === 'hiyaa' || !!bridges[key]; }
+
+  function renderMesh(){
+    var lines = document.querySelectorAll('.mesh-svg line');
+    Array.prototype.forEach.call(lines, function(l){
+      var live = appOn(l.getAttribute('data-a')) && appOn(l.getAttribute('data-b'));
+      if (live){ l.classList.add('live'); } else { l.classList.remove('live'); }
+    });
+    var nodes = document.querySelectorAll('.mesh-svg circle');
+    Array.prototype.forEach.call(nodes, function(c){
+      if (appOn(c.getAttribute('data-node'))){ c.classList.add('on'); } else { c.classList.remove('on'); }
+    });
+  }
+
+  function renderBridge(){ if (!appList || !appDetail || !meshStatus) return; renderAppList(); renderAppDetail(); renderMeshStatus(); renderMesh(); }
+  renderBridge();
+
+  // ---- social share (Connections page) ----
+  var shareNote = document.getElementById('shareNote');
+  function appLink(){ return window.location.href.split('#')[0].replace(/[^/]*$/, 'index.html') + '#/home'; }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function(btn){
+    btn.addEventListener('click', function(){
+      var url = encodeURIComponent(appLink());
+      var text = encodeURIComponent('HIIYAH Telecom / EarthNet — voice, broadband, private links, and wireless, run from Fort Valley, Georgia.');
+      var target = '';
+      var kind = btn.getAttribute('data-share');
+      if (kind === 'x'){ target = 'https://twitter.com/intent/tweet?text=' + text + '&url=' + url; }
+      else if (kind === 'facebook'){ target = 'https://www.facebook.com/sharer/sharer.php?u=' + url; }
+      else if (kind === 'whatsapp'){ target = 'https://wa.me/?text=' + text + '%20' + url; }
+      if (target){
+        window.open(target, '_blank', 'noopener,width=640,height=560');
+        shareNote.textContent = 'Share window opened — finish the post there.';
+      }
+    });
+  });
+  var copyLinkBtn = document.getElementById('copyLinkBtn');
+  if (copyLinkBtn) copyLinkBtn.addEventListener('click', function(){
+    var link = appLink();
+    function done(){ shareNote.textContent = 'Link copied — paste it anywhere.'; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = link;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(err){ shareNote.textContent = 'Copy did not work here — the link is the address of this app, ending in #/home.'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done, fallback);
+    } else { fallback(); }
+  });
+  // ---- dedicated page router ----
+  // Every nav link opens its own page view (hash route). No in-page anchor scrolling.
+  var PAGES = ['home', 'network', 'apps', 'services', 'phones', 'hubs', 'console', 'connections', 'install', 'membership', 'calls', 'call', 'messages', 'goddess', 'rooms', 'inbox', 'muse', 'forward'];
+  var PAGE_TITLES = {
+    home: 'HIIYAH Telecom / EarthNet — Home',
+    network: 'Network Core — HIIYAH Telecom / EarthNet',
+    apps: 'The Family Apps — HIIYAH Telecom / EarthNet',
+    services: 'Services — HIIYAH Telecom / EarthNet',
+    phones: 'Phones — HIIYAH Telecom / EarthNet',
+    hubs: 'Hubs — HIIYAH Telecom / EarthNet',
+    console: 'Connection Console — HIIYAH Telecom / EarthNet',
+    connections: 'Connections — HIIYAH Telecom / EarthNet',
+    install: 'Install — HIIYAH Telecom / EarthNet',
+    membership: 'Membership Agreement — HIIYAH Telecom / EarthNet',
+    calls: 'Calls — HIIYAH Telecom / EarthNet',
+    call: 'Call — HIIYAH Telecom / EarthNet',
+    messages: 'Messages — HIIYAH Telecom / EarthNet',
+    goddess: 'Goddess — HIIYAH Telecom / EarthNet',
+    rooms: 'Rooms — HIIYAH Telecom / EarthNet',
+    inbox: 'Inbox — HIIYAH Telecom / EarthNet',
+    muse: 'Your Muse — HIIYAH Telecom / EarthNet',
+    forward: 'How It Moves Forward — HIIYAH Telecom / EarthNet'
+  };
+  var pageEls = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.page'), function(el){
+    pageEls[el.getAttribute('data-page')] = el;
+  });
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav a[data-nav]'));
+
+  function routeFromHash(){
+    var h = window.location.hash || '';
+    if (h.indexOf('#/') === 0){
+      var r = h.slice(2).split('/')[0].split('?')[0];
+      return PAGES.indexOf(r) >= 0 ? r : 'home';
+    }
+    if (h.charAt(0) === '#' && PAGES.indexOf(h.slice(1)) >= 0){ return h.slice(1); } // legacy #services etc.
+    return 'home';
+  }
+  function showPage(){
+    var route = routeFromHash();
+    PAGES.forEach(function(p){
+      var el = pageEls[p];
+      if (!el) return;
+      if (p === route){ el.classList.add('active'); el.removeAttribute('hidden'); }
+      else { el.classList.remove('active'); el.setAttribute('hidden', ''); }
+    });
+    navLinks.forEach(function(a){
+      if (a.getAttribute('data-nav') === route){ a.setAttribute('aria-current', 'page'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+    document.title = PAGE_TITLES[route] || PAGE_TITLES.home;
+    window.scrollTo(0, 0); // a new page starts at its top
+  }
+  // Rewrite legacy in-page anchors (#services) to page routes (#/services) without a scroll jump.
+  if (window.location.hash && window.location.hash.indexOf('#/') !== 0 &&
+      PAGES.indexOf(window.location.hash.slice(1)) >= 0){
+    history.replaceState(null, '', '#/' + window.location.hash.slice(1));
+  }
+  window.addEventListener('hashchange', showPage);
+  showPage();
+
+  // ---- back to top (the only scroll-to-top in the app; appears after scrolling down) ----
+  var backToTop = document.getElementById('backToTop');
+  function syncBackToTop(){
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    backToTop.hidden = y < 420;
+  }
+  window.addEventListener('scroll', syncBackToTop, { passive: true });
+  window.addEventListener('resize', syncBackToTop);
+  backToTop.addEventListener('click', function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  syncBackToTop();
+
+  // ---- membership agreement acceptance (device-local record) ----
+  (function(){
+    var form = document.getElementById('memberForm');
+    var status = document.getElementById('memberStatus');
+    function paint(){
+      if(!status) return;
+      try{ var r = JSON.parse(localStorage.getItem('hiiyah_membership_v1') || 'null');
+        status.textContent = (r && r.accepted) ? ('Accepted on this device by ' + r.name + ' on ' + r.date + ' — device-local record only.') : 'Not accepted yet on this device.';
+      }catch(e){ status.textContent = 'Not accepted yet on this device.'; }
+    }
+    if(form){ form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = (document.getElementById('mName').value || '').trim();
+      var box = document.getElementById('mAccept');
+      var msg = document.getElementById('memberMsg');
+      if(!name){ msg.textContent = 'Enter your full name to sign up.'; return; }
+      if(!box.checked){ msg.textContent = 'Tick the acceptance box to accept the Membership Agreement.'; return; }
+      try{ localStorage.setItem('hiiyah_membership_v1', JSON.stringify({accepted:true, name:name, date:new Date().toLocaleString()})); }catch(err){}
+      msg.textContent = 'Membership accepted for ' + name + ' — recorded on this device. No membership fee is charged at this time, and eSIM payments are not switched on.';
+      paint();
+    }); }
+    paint();
+  })();
+</script>
+
+<script>
+(function(){
+  var deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('.ops-install-btn'):null;
+    if(!b)return;
+    if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}
+    else{var h=document.querySelector('.ops-install-hint');if(h)h.hidden=false;}
+  });
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var card=document.querySelector(ios?'.ops-install-card[data-platform="ios"]':'.ops-install-card[data-platform="android"]');
+  if(card)card.classList.add('ops-install-current');
+  if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches){
+    var n=document.querySelector('.ops-install-note');
+    if(n)n.textContent='You are running the installed app right now — it is already on your home screen.';
+  }
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var JITSI_DOMAIN = 'jitsi.hamburg.ccc.de';
+  var LS_PROFILE = 'hiiyah_profile_v1', LS_RECENT = 'hiiyah_recent_rooms_v1', LS_MUSE = 'hiiyah_muse_v1';
+
+  function lsGet(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function initials(name){ var p = (name || '').trim().split(/\s+/); if(!p[0]) return '?'; return (p[0].charAt(0) + (p.length > 1 ? p[p.length-1].charAt(0) : '')).toUpperCase(); }
+  function makeCode(){
+    var chars = 'abcdefghjkmnpqrstuvwxyz23456789', out = '';
+    for (var i = 0; i < 8; i++){ out += chars.charAt(Math.floor(Math.random() * chars.length)); if (i === 3) out += '-'; }
+    return 'hiiyah-' + out;
+  }
+  function profile(){
+    var pr = lsGet(LS_PROFILE) || {};
+    if (!pr.code){ pr.code = makeCode(); lsSet(LS_PROFILE, pr); }
+    return pr;
+  }
+  function paintAvatar(el, pr){
+    if (!el) return;
+    el.style.background = pr.color || '#0e5b4f';
+    if (pr.avatar){ el.innerHTML = '<img alt="" src="' + pr.avatar + '">'; }
+    else { el.textContent = initials(pr.name || ''); }
+  }
+
+  // ---------- Calls page: profile ----------
+  var pName = document.getElementById('pName'), pCode = document.getElementById('pCode'),
+      pColor = document.getElementById('pColor'), pMsg = document.getElementById('pMsg'),
+      avatarDisc = document.getElementById('avatarDisc');
+  function paintProfile(){
+    var pr = profile();
+    if (pName && !pName.value) pName.value = pr.name || '';
+    if (pCode) pCode.value = pr.code;
+    if (pColor && pr.color) pColor.value = pr.color;
+    paintAvatar(avatarDisc, pr);
+  }
+  if (document.getElementById('pSave')){
+    document.getElementById('pSave').addEventListener('click', function(){
+      var pr = profile();
+      pr.name = (pName.value || '').trim(); pr.color = pColor.value;
+      lsSet(LS_PROFILE, pr); paintProfile();
+      pMsg.textContent = pr.name ? ('Profile saved on this device for ' + pr.name + '.') : 'Profile saved on this device.';
+    });
+    document.getElementById('pClearAvatar').addEventListener('click', function(){
+      var pr = profile(); delete pr.avatar; lsSet(LS_PROFILE, pr); paintProfile();
+      pMsg.textContent = 'Avatar picture removed — your initials will represent you.';
+    });
+    document.getElementById('pAvatarFile').addEventListener('change', function(ev){
+      var f = ev.target.files && ev.target.files[0]; if (!f) return;
+      var img = new Image();
+      img.onload = function(){
+        var c = document.createElement('canvas'); var size = 256;
+        c.width = size; c.height = size;
+        var ctx = c.getContext('2d');
+        var scale = Math.max(size / img.width, size / img.height);
+        ctx.drawImage(img, (size - img.width * scale) / 2, (size - img.height * scale) / 2, img.width * scale, img.height * scale);
+        var pr = profile(); pr.avatar = c.toDataURL('image/jpeg', 0.85); lsSet(LS_PROFILE, pr);
+        URL.revokeObjectURL(img.src); paintProfile();
+        pMsg.textContent = 'Avatar picture saved on this device.';
+      };
+      img.src = URL.createObjectURL(f);
+    });
+    [pName, pColor].forEach(function(el){ if (el) el.addEventListener('input', function(){
+      var pr = profile(); pr.name = (pName.value || '').trim(); pr.color = pColor.value; paintAvatar(avatarDisc, pr);
+    }); });
+  }
+
+  // ---------- Rooms ----------
+  function rememberRoom(room, mode){
+    var list = lsGet(LS_RECENT) || [];
+    list = list.filter(function(r){ return r.room !== room; });
+    list.unshift({ room: room, mode: mode, at: new Date().toLocaleString() });
+    lsSet(LS_RECENT, list.slice(0, 6)); paintRecent();
+  }
+  function paintRecent(){
+    var ul = document.getElementById('recentList'), empty = document.getElementById('recentEmpty');
+    if (!ul) return;
+    var list = lsGet(LS_RECENT) || [];
+    ul.innerHTML = '';
+    list.forEach(function(r){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = 'call.html#/call?room=' + encodeURIComponent(r.room) + '&mode=' + encodeURIComponent(r.mode || 'video');
+      a.textContent = r.room + ' — ' + (r.mode || 'video') + ' · ' + r.at;
+      li.appendChild(a); ul.appendChild(li);
+    });
+    if (empty) empty.style.display = list.length ? 'none' : '';
+  }
+  function goCall(room, mode){
+    var avatarMode = document.getElementById('optAvatarMode') && document.getElementById('optAvatarMode').checked;
+    window.location.href = 'call.html#/call?room=' + encodeURIComponent(room) + '&mode=' + mode + (avatarMode ? '&avatar=1' : '');
+  }
+  function startNew(mode){
+    var pr = profile();
+    if (!pr.name){ window.location.hash = '#/calls'; if (pMsg) pMsg.textContent = 'Add your display name first — it is how people in the call will see you.'; if (pName) pName.focus(); return; }
+    goCall(makeCode(), mode);
+  }
+  var sv = document.getElementById('startVoice'), svi = document.getElementById('startVideo'), sc = document.getElementById('startConf');
+  if (sv) sv.addEventListener('click', function(){ startNew('voice'); });
+  if (svi) svi.addEventListener('click', function(){ startNew('video'); });
+  if (sc) sc.addEventListener('click', function(){ startNew('conference'); });
+  var joinBtn = document.getElementById('joinBtn');
+  if (joinBtn) joinBtn.addEventListener('click', function(){
+    var raw = (document.getElementById('joinCode').value || '').trim();
+    var msg = document.getElementById('joinMsg');
+    var m = raw.match(/room=([^&]+)/) || raw.match(/(hiiyah-[a-z0-9-]+)/i);
+    var room = m ? decodeURIComponent(m[1]) : raw.replace(/[^a-zA-Z0-9-]/g, '');
+    if (!room){ msg.textContent = 'Enter a room code or paste a call link first.'; return; }
+    goCall(room, 'video');
+  });
+
+  // ---------- Dial pads (Steppers pattern: dial a code, press Call) ----------
+  function wirePad(displayId, msgId, keyAttr, onCall){
+    var display = document.getElementById(displayId), msg = document.getElementById(msgId);
+    if (!display) return { get: function(){ return ''; } };
+    var value = '';
+    function paint(){ display.textContent = value || '—'; }
+    Array.prototype.forEach.call(document.querySelectorAll('[' + keyAttr + ']'), function(btn){
+      btn.addEventListener('click', function(){
+        if (value.length < 24) value += btn.getAttribute(keyAttr);
+        paint(); if (msg) msg.textContent = '';
+      });
+    });
+    return {
+      get: function(){ return value; },
+      clearLast: function(){ value = value.slice(0, -1); paint(); },
+      paint: paint
+    };
+  }
+  // Room-code pad on the Calls page: both sides dial the same code -> same room.
+  var roomPad = wirePad('roomDialDisplay', 'roomDialMsg', 'data-rdigit');
+  var roomClear = document.getElementById('roomDialClear');
+  if (roomClear) roomClear.addEventListener('click', function(){ roomPad.clearLast(); });
+  function roomDialGo(mode){
+    var code = roomPad.get().replace(/[^0-9]/g, '');
+    var msg = document.getElementById('roomDialMsg');
+    if (!code){ if (msg) msg.textContent = 'Dial a code first — any string of numbers works.'; return; }
+    goCall('hiiyah-' + code, mode);
+  }
+  var rdv = document.getElementById('roomDialVoice'), rdvi = document.getElementById('roomDialVideo');
+  if (rdv) rdv.addEventListener('click', function(){ roomDialGo('voice'); });
+  if (rdvi) rdvi.addEventListener('click', function(){ roomDialGo('video'); });
+
+  // ---------- Messages page: compose, record, attach, send, outbox ----------
+  function setMsgStatus(t){ var el = document.getElementById('msgStatus'); if (el) el.textContent = t; }
+  function msgPrefillTo(){
+    var h = window.location.hash || '';
+    if (h.indexOf('#/messages') !== 0) return;
+    var q = h.indexOf('?') >= 0 ? h.slice(h.indexOf('?') + 1) : '';
+    q.split('&').forEach(function(kv){
+      var i = kv.indexOf('=');
+      if (i > 0 && kv.slice(0, i) === 'to'){ var el = document.getElementById('msgTo'); if (el && !el.value) el.value = decodeURIComponent(kv.slice(i + 1)); }
+    });
+  }
+  window.addEventListener('hashchange', msgPrefillTo);
+  msgPrefillTo();
+
+  // Outbox storage: IndexedDB on this device (holds recordings and files,
+  // which are too big for localStorage). Device-local, honestly labeled.
+  function msgDb(){
+    return new Promise(function(resolve, reject){
+      if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+      var req = indexedDB.open('hiiyah_messages_v1', 1);
+      req.onupgradeneeded = function(){ req.result.createObjectStore('outbox', { keyPath: 'id', autoIncrement: true }); };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ reject(req.error); };
+    });
+  }
+  function msgSave(rec){
+    return msgDb().then(function(db){ return new Promise(function(res, rej){
+      var tx = db.transaction('outbox', 'readwrite');
+      tx.objectStore('outbox').add(rec);
+      tx.oncomplete = res; tx.onerror = function(){ rej(tx.error); };
+    }); });
+  }
+  function msgAll(){
+    return msgDb().then(function(db){ return new Promise(function(res, rej){
+      var out = [];
+      var cur = db.transaction('outbox', 'readonly').objectStore('outbox').openCursor(null, 'prev');
+      cur.onsuccess = function(){ var c = cur.result; if (c){ out.push(c.value); c.continue(); } else res(out); };
+      cur.onerror = function(){ rej(cur.error); };
+    }); });
+  }
+  function msgDelete(id){
+    return msgDb().then(function(db){ return new Promise(function(res, rej){
+      var tx = db.transaction('outbox', 'readwrite');
+      tx.objectStore('outbox').delete(id);
+      tx.oncomplete = res; tx.onerror = function(){ rej(tx.error); };
+    }); });
+  }
+  function shareMsg(m){
+    var text = m.text || ('HIIYAH ' + m.kind + ' message for ' + m.to);
+    if (m.blob && navigator.canShare && typeof File !== 'undefined'){
+      try {
+        var f = new File([m.blob], m.fileName || 'hiiyah-message', { type: m.mime || m.blob.type || '' });
+        if (navigator.canShare({ files: [f] })){
+          return navigator.share({ files: [f], text: text }).then(function(){ return 'shared'; }, function(){ return 'cancelled'; });
+        }
+      } catch(e){}
+    }
+    if (navigator.share){
+      return navigator.share({ title: 'HIIYAH message', text: text }).then(function(){ return 'shared-text'; }, function(){ return 'cancelled'; });
+    }
+    return Promise.resolve('no-share');
+  }
+  function paintOutbox(){
+    var ul = document.getElementById('outboxList'), empty = document.getElementById('outboxEmpty');
+    if (!ul) return;
+    msgAll().then(function(list){
+      ul.innerHTML = '';
+      list.forEach(function(m){
+        var li = document.createElement('li'); li.className = 'msg-item';
+        var meta = document.createElement('div'); meta.className = 'meta';
+        meta.textContent = 'To ' + m.to + ' · ' + m.kind + ' · ' + m.at;
+        li.appendChild(meta);
+        if (m.text){ var p = document.createElement('p'); p.style.margin = '6px 0 0'; p.textContent = m.text; li.appendChild(p); }
+        if (m.blob){
+          var url = URL.createObjectURL(m.blob);
+          if (m.kind === 'voice'){
+            var a = document.createElement('audio'); a.controls = true; a.src = url; a.className = 'msg-media'; li.appendChild(a);
+          } else if (m.kind === 'video message' || m.kind === 'video'){
+            var v = document.createElement('video'); v.controls = true; v.src = url; v.className = 'msg-media'; v.setAttribute('playsinline', ''); li.appendChild(v);
+          } else if (m.kind === 'picture'){
+            var im = document.createElement('img'); im.src = url; im.className = 'msg-media'; im.alt = ''; li.appendChild(im);
+          } else {
+            var fp = document.createElement('p'); fp.style.margin = '6px 0 0'; fp.textContent = 'File: ' + (m.fileName || 'attachment'); li.appendChild(fp);
+          }
+          var row = document.createElement('div'); row.className = 'btn-row';
+          var dl = document.createElement('a'); dl.className = 'btn ghost'; dl.href = url; dl.setAttribute('download', m.fileName || 'hiiyah-message'); dl.textContent = 'Download'; row.appendChild(dl);
+          var sh = document.createElement('button'); sh.type = 'button'; sh.className = 'btn ghost'; sh.textContent = 'Share again';
+          sh.addEventListener('click', function(){ shareMsg(m); });
+          row.appendChild(sh);
+          li.appendChild(row);
+        }
+        var delRow = document.createElement('div'); delRow.className = 'btn-row';
+        var del = document.createElement('button'); del.type = 'button'; del.className = 'btn ghost'; del.textContent = 'Delete';
+        del.addEventListener('click', function(){ msgDelete(m.id).then(paintOutbox); });
+        delRow.appendChild(del); li.appendChild(delRow);
+        ul.appendChild(li);
+      });
+      if (empty) empty.style.display = list.length ? 'none' : '';
+    }).catch(function(){ if (empty) empty.textContent = 'The outbox is not available in this browser.'; });
+  }
+
+  // Recording (voice + video) with the device's mic/camera.
+  var recState = { voice: null, video: null }, activeRec = null, pendingFile = null;
+  function stopStream(stream){ if (stream) stream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); }
+  function toggleRecord(kind){
+    var btn = document.getElementById(kind === 'voice' ? 'recVoiceBtn' : 'recVideoBtn');
+    if (activeRec && activeRec.kind === kind){ activeRec.mr.stop(); return; }
+    if (activeRec){ setMsgStatus('Finish the recording you already started first.'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined'){
+      setMsgStatus('Recording is not available in this browser — you can still write a text or attach a picture, video, or file.');
+      return;
+    }
+    var constraints = kind === 'voice' ? { audio: true } : { audio: true, video: true };
+    navigator.mediaDevices.getUserMedia(constraints).then(function(stream){
+      var preview = document.getElementById('msgVideoPreview');
+      if (kind === 'video'){ preview.hidden = false; preview.muted = true; preview.removeAttribute('src'); preview.srcObject = stream; if (preview.play) preview.play(); }
+      var chunks = [];
+      var mr = new MediaRecorder(stream);
+      mr.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function(){
+        stopStream(stream);
+        var blob = new Blob(chunks, { type: mr.mimeType || (kind === 'voice' ? 'audio/webm' : 'video/webm') });
+        recState[kind] = { blob: blob, url: URL.createObjectURL(blob) };
+        if (kind === 'voice'){
+          var a = document.getElementById('msgVoicePreview'); a.src = recState.voice.url; a.hidden = false;
+        } else {
+          preview.srcObject = null; preview.muted = false; preview.src = recState.video.url; preview.hidden = false;
+        }
+        if (btn){ btn.textContent = kind === 'voice' ? '● Record voice' : '● Record video'; btn.classList.remove('rec-on'); }
+        activeRec = null;
+        setMsgStatus((kind === 'voice' ? 'Voice' : 'Video') + ' message recorded — play it back, then press Send.');
+      };
+      activeRec = { mr: mr, stream: stream, kind: kind };
+      mr.start();
+      if (btn){ btn.textContent = '■ Stop recording'; btn.classList.add('rec-on'); }
+      setMsgStatus('Recording… tap Stop when you are done.');
+    }).catch(function(){
+      setMsgStatus('The microphone/camera was not allowed — you can still write a text or attach a picture, video, or file.');
+    });
+  }
+  var rvb = document.getElementById('recVoiceBtn'), rvb2 = document.getElementById('recVideoBtn');
+  if (rvb) rvb.addEventListener('click', function(){ toggleRecord('voice'); });
+  if (rvb2) rvb2.addEventListener('click', function(){ toggleRecord('video'); });
+  var cvb = document.getElementById('clearVoiceBtn'), cvb2 = document.getElementById('clearVideoBtn');
+  if (cvb) cvb.addEventListener('click', function(){
+    if (recState.voice){ URL.revokeObjectURL(recState.voice.url); recState.voice = null; }
+    var a = document.getElementById('msgVoicePreview'); a.removeAttribute('src'); a.hidden = true;
+    setMsgStatus('Voice message cleared.');
+  });
+  if (cvb2) cvb2.addEventListener('click', function(){
+    if (recState.video){ URL.revokeObjectURL(recState.video.url); recState.video = null; }
+    var v = document.getElementById('msgVideoPreview'); v.removeAttribute('src'); v.hidden = true;
+    setMsgStatus('Video message cleared.');
+  });
+
+  // Attachments: picture / video / any file (one per message).
+  function wireAttach(id, kind){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', function(){
+      var f = el.files && el.files[0];
+      var name = document.getElementById('msgAttachName'), prev = document.getElementById('msgAttachPreview');
+      if (!f){ pendingFile = null; if (name) name.textContent = ''; if (prev) prev.hidden = true; return; }
+      pendingFile = { file: f, kind: kind };
+      ['msgAttachPic', 'msgAttachVideo', 'msgAttachFile'].forEach(function(other){
+        if (other !== id){ var o = document.getElementById(other); if (o) o.value = ''; }
+      });
+      if (name) name.textContent = 'Attached: ' + f.name;
+      if (prev){
+        if (kind === 'picture'){ prev.src = URL.createObjectURL(f); prev.hidden = false; }
+        else prev.hidden = true;
+      }
+      setMsgStatus('Attached — press Send when you are ready.');
+    });
+  }
+  wireAttach('msgAttachPic', 'picture');
+  wireAttach('msgAttachVideo', 'video');
+  wireAttach('msgAttachFile', 'file');
+
+  function extFor(type, fallback){
+    if (/mp4/.test(type)) return 'mp4';
+    if (/webm/.test(type)) return 'webm';
+    if (/ogg/.test(type)) return 'ogg';
+    if (/mpeg|mp3/.test(type)) return 'mp3';
+    if (/m4a/.test(type)) return 'm4a';
+    if (/png/.test(type)) return 'png';
+    if (/jpe?g/.test(type)) return 'jpg';
+    return fallback || 'bin';
+  }
+  var msgSendBtn = document.getElementById('msgSend');
+  if (msgSendBtn) msgSendBtn.addEventListener('click', function(){
+    var to = (document.getElementById('msgTo').value || '').trim();
+    var text = (document.getElementById('msgText').value || '').trim();
+    if (!to){ setMsgStatus('Put their HIIYAH room code in the To field first.'); return; }
+    var media = null;
+    if (recState.voice) media = { kind: 'voice', blob: recState.voice.blob, fileName: 'hiiyah-voice-message.' + extFor(recState.voice.blob.type, 'webm') };
+    else if (recState.video) media = { kind: 'video message', blob: recState.video.blob, fileName: 'hiiyah-video-message.' + extFor(recState.video.blob.type, 'webm') };
+    else if (pendingFile) media = { kind: pendingFile.kind, blob: pendingFile.file, fileName: pendingFile.file.name };
+    if (!text && !media){ setMsgStatus('Write a text, record a voice or video message, or attach a picture, video, or file first.'); return; }
+    var rec = {
+      to: to, text: text,
+      kind: media ? media.kind : 'text',
+      blob: media ? media.blob : null,
+      fileName: media ? media.fileName : '',
+      mime: media ? (media.blob.type || '') : '',
+      at: new Date().toLocaleString()
+    };
+    msgSave(rec).then(function(){
+      paintOutbox();
+      mbDeliver(rec).then(function(delivered){
+        if (delivered){
+          setMsgStatus('Delivered — it is in their HIIYAH inbox now, and a copy is in your outbox below.');
+          return;
+        }
+        shareMsg(rec).then(function(how){
+          if (how === 'shared') setMsgStatus('Sent — your device shared it with the message attached, and a copy is in your outbox below.');
+          else if (how === 'shared-text') setMsgStatus('The text was shared. The recording/file itself is saved in your outbox below — use its Download or Share again button to send the file itself.');
+          else if (how === 'cancelled') setMsgStatus('Saved to your outbox below — the share was cancelled, so nothing was sent yet. Use Share again there when you are ready.');
+          else setMsgStatus('Saved to your outbox below — this browser has no share sheet, so use Download there to send it.');
+        });
+      });
+      // clear the compose area
+      document.getElementById('msgText').value = '';
+      if (recState.voice){ URL.revokeObjectURL(recState.voice.url); recState.voice = null; var a = document.getElementById('msgVoicePreview'); a.removeAttribute('src'); a.hidden = true; }
+      if (recState.video){ URL.revokeObjectURL(recState.video.url); recState.video = null; var v = document.getElementById('msgVideoPreview'); v.removeAttribute('src'); v.hidden = true; }
+      pendingFile = null;
+      ['msgAttachPic', 'msgAttachVideo', 'msgAttachFile'].forEach(function(id){ var o = document.getElementById(id); if (o) o.value = ''; });
+      var nm = document.getElementById('msgAttachName'); if (nm) nm.textContent = '';
+      var pv = document.getElementById('msgAttachPreview'); if (pv) pv.hidden = true;
+    }).catch(function(){
+      setMsgStatus('The message could not be saved on this device (storage unavailable) — it was not sent.');
+    });
+  });
+  paintOutbox();
+
+  // ---------- In-app mailbox (OPS's open-source store-and-forward server) ----------
+  // The app discovers the mailbox's current address from mailbox.json on
+  // this site, claims this device's room code once, then sends and receives
+  // through the server. If the mailbox cannot be reached, sending falls
+  // back to the share sheet, exactly as before.
+  var MB_LS = 'hiiyah_mailbox_v1', mbCache = null;
+  function mbFetch(url, opts){
+    opts = opts || {};
+    if (typeof AbortController !== 'undefined'){
+      var ac = new AbortController(); opts.signal = ac.signal;
+      setTimeout(function(){ try { ac.abort(); } catch(e){} }, 20000);
+    }
+    return fetch(url, opts);
+  }
+  function mbReady(){
+    if (mbCache) return mbCache;
+    mbCache = (function(){
+      var myCode = profile().code;
+      return mbFetch('mailbox.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(cfg){
+        var bases = (cfg && cfg.endpoints) || [];
+        var chain = Promise.resolve(null);
+        bases.forEach(function(base){
+          chain = chain.then(function(found){
+            if (found) return found;
+            return mbFetch(base + '/health').then(function(r){ return r.ok ? base : null; }).catch(function(){ return null; });
+          });
+        });
+        return chain.then(function(base){
+          if (!base) return null;
+          var saved = lsGet(MB_LS) || {};
+          if (saved.code === myCode && saved.token) return { base: base, code: myCode, token: saved.token };
+          return mbFetch(base + '/v1/hiiyah/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: myCode }) }).then(function(r){
+            if (r.status === 201) return r.json().then(function(j){ lsSet(MB_LS, { code: myCode, token: j.token }); return { base: base, code: myCode, token: j.token }; });
+            return null; // 409: this code's mailbox was claimed on another device
+          }).catch(function(){ return null; });
+        });
+      }).catch(function(){ return null; });
+    })();
+    mbCache.then(function(mb){ if (!mb) mbCache = null; });
+    return mbCache;
+  }
+  function mbCall(mb, path, opts){
+    opts = opts || {};
+    opts.headers = { 'Content-Type': 'application/json', 'X-Mailbox-Token': mb.token };
+    if (opts.body && typeof opts.body !== 'string') opts.body = JSON.stringify(opts.body);
+    return mbFetch(mb.base + '/v1/hiiyah' + path, opts);
+  }
+  function blobToDataUrl(blob){
+    return new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); });
+  }
+  function mbDeliver(rec){
+    return mbReady().then(function(mb){
+      if (!mb) return false;
+      var payload = { from: mb.code, to: rec.to, kind: rec.kind, text: rec.text || '', fileName: rec.fileName || '', mime: rec.mime || '' };
+      var prep = rec.blob ? blobToDataUrl(rec.blob).then(function(d){ payload.dataBase64 = d; }) : Promise.resolve();
+      return prep.then(function(){
+        return mbCall(mb, '/messages', { method: 'POST', body: payload }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+      });
+    }).catch(function(){ return false; });
+  }
+  function setInboxStatus(t){ var el = document.getElementById('inboxStatus'); if (el) el.textContent = t; }
+  function paintInbox(){
+    var list = document.getElementById('inboxList'), empty = document.getElementById('inboxEmpty'), codeEl = document.getElementById('inboxCode');
+    if (!list) return;
+    var myCode = profile().code;
+    if (codeEl) codeEl.textContent = myCode;
+    var fromNote = document.getElementById('msgFromNote');
+    if (fromNote) fromNote.textContent = 'You are sending as ' + myCode + ' — your HIIYAH room code.';
+    setInboxStatus('Checking the mailbox…');
+    mbReady().then(function(mb){
+      if (!mb){ setInboxStatus('The mailbox could not be reached from this device right now. Messages you send will use the share sheet instead, and a copy stays in your outbox.'); return; }
+      mbCall(mb, '/inbox/' + encodeURIComponent(mb.code), { method: 'GET' }).then(function(r){ return r.json(); }).then(function(j){
+        var msgs = (j && j.messages) || [];
+        list.innerHTML = '';
+        msgs.forEach(function(m){
+          var li = document.createElement('li'); li.className = 'msg-item';
+          var meta = document.createElement('div'); meta.className = 'meta';
+          meta.textContent = 'From ' + m.from + ' · ' + m.kind + ' · ' + new Date(m.createdAt * 1000).toLocaleString() + (m.read ? '' : ' · NEW');
+          li.appendChild(meta);
+          if (m.text){ var p = document.createElement('p'); p.style.margin = '6px 0 0'; p.textContent = m.text; li.appendChild(p); }
+          var row = document.createElement('div'); row.className = 'btn-row';
+          if (m.size > 0){
+            var load = document.createElement('button'); load.type = 'button'; load.className = 'btn ghost'; load.textContent = m.kind === 'picture' ? 'View picture' : 'Play / download attachment';
+            load.addEventListener('click', function(){
+              load.textContent = 'Loading…';
+              mbFetch(mb.base + '/v1/hiiyah/messages/' + m.id + '/media?code=' + encodeURIComponent(mb.code), { headers: { 'X-Mailbox-Token': mb.token } }).then(function(r){ return r.blob(); }).then(function(blob){
+                var url = URL.createObjectURL(blob);
+                if (m.kind === 'voice'){ var a = document.createElement('audio'); a.controls = true; a.src = url; a.className = 'msg-media'; li.appendChild(a); }
+                else if (m.kind === 'video message' || m.kind === 'video'){ var v = document.createElement('video'); v.controls = true; v.src = url; v.className = 'msg-media'; v.setAttribute('playsinline', ''); li.appendChild(v); }
+                else if (m.kind === 'picture'){ var im = document.createElement('img'); im.src = url; im.className = 'msg-media'; im.alt = ''; li.appendChild(im); }
+                var dl = document.createElement('a'); dl.className = 'btn ghost'; dl.href = url; dl.setAttribute('download', m.fileName || 'hiiyah-message'); dl.textContent = 'Download'; row.appendChild(dl);
+                load.remove();
+              }).catch(function(){ load.textContent = 'Could not load — try again'; });
+            });
+            row.appendChild(load);
+          }
+          if (!m.read){
+            var rd = document.createElement('button'); rd.type = 'button'; rd.className = 'btn ghost'; rd.textContent = 'Mark read';
+            rd.addEventListener('click', function(){ mbCall(mb, '/messages/' + m.id + '/read', { method: 'POST', body: { code: mb.code } }).then(paintInbox); });
+            row.appendChild(rd);
+          }
+          var del = document.createElement('button'); del.type = 'button'; del.className = 'btn ghost'; del.textContent = 'Delete';
+          del.addEventListener('click', function(){ mbCall(mb, '/messages/' + m.id + '?code=' + encodeURIComponent(mb.code), { method: 'DELETE' }).then(paintInbox); });
+          row.appendChild(del);
+          li.appendChild(row);
+          list.appendChild(li);
+        });
+        if (empty) empty.style.display = msgs.length ? 'none' : '';
+        setInboxStatus(msgs.length ? ('Mailbox connected — ' + msgs.length + ' message' + (msgs.length === 1 ? '' : 's') + ' for ' + mb.code + '.') : ('Mailbox connected for ' + mb.code + ' — no messages yet.'));
+      }).catch(function(){ setInboxStatus('The mailbox answered but the inbox could not be loaded. Try Check inbox again.'); });
+    });
+  }
+  var inboxBtn = document.getElementById('inboxRefresh');
+  if (inboxBtn) inboxBtn.addEventListener('click', paintInbox);
+  window.addEventListener('hashchange', function(){ if ((window.location.hash || '').indexOf('#/messages') === 0) paintInbox(); });
+  if ((window.location.hash || '').indexOf('#/messages') === 0) paintInbox();
+
+  // ---------- Ringing (app-to-app: it rings until they pick up) ----------
+  var ringCtx = null, ringTimer = null;
+  function ringBeep(){
+    if (!ringCtx) return;
+    try {
+      var t = ringCtx.currentTime;
+      [440, 480].forEach(function(f){
+        var o = ringCtx.createOscillator(), g = ringCtx.createGain();
+        o.frequency.value = f; o.type = 'sine';
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.05, t + 0.05);
+        g.gain.setValueAtTime(0.05, t + 1.6);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+        o.connect(g); g.connect(ringCtx.destination);
+        o.start(t); o.stop(t + 2);
+      });
+    } catch(e){}
+  }
+  function startRing(){
+    stopRing();
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ringCtx = new AC();
+      if (ringCtx.state === 'suspended' && ringCtx.resume) ringCtx.resume();
+      ringBeep();
+      ringTimer = setInterval(ringBeep, 4000);
+    } catch(e){ ringCtx = null; }
+  }
+  function stopRing(){
+    if (ringTimer){ clearInterval(ringTimer); ringTimer = null; }
+    if (ringCtx){ try { ringCtx.close(); } catch(e){} ringCtx = null; }
+  }
+
+  // ---------- Call page: Jitsi ----------
+  var api = null, currentRoom = null, loadTimer = null;
+  function callParams(){
+    var h = window.location.hash || '';
+    var q = h.indexOf('?') >= 0 ? h.slice(h.indexOf('?') + 1) : '';
+    var out = {};
+    q.split('&').forEach(function(kv){ var i = kv.indexOf('='); if (i > 0) out[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+    return out;
+  }
+  function routeName(){
+    var h = window.location.hash || '';
+    if (h.indexOf('#/') === 0) return h.slice(2).split('/')[0].split('?')[0];
+    return 'home';
+  }
+  function setStatus(t){ var el = document.getElementById('callStatus'); if (el) el.textContent = t; }
+  function disposeCall(){
+    stopRing();
+    if (loadTimer){ clearTimeout(loadTimer); loadTimer = null; }
+    if (api){ try { api.dispose(); } catch(e){} api = null; }
+    currentRoom = null;
+    var mount = document.getElementById('jitsiMount'); if (mount) mount.innerHTML = '';
+    if (window.speechSynthesis){ try { speechSynthesis.cancel(); } catch(e){} }
+  }
+  function showFallback(room){
+    var fb = document.getElementById('callFallback');
+    var link = document.getElementById('fallbackLink');
+    if (fb) fb.hidden = false;
+    if (link) link.href = 'https://' + JITSI_DOMAIN + '/' + encodeURIComponent(room);
+    setStatus('The call window could not load here — use the direct room link below.');
+  }
+  function startCall(){
+    var params = callParams();
+    var room = (params.room || '').replace(/[^a-zA-Z0-9-]/g, '');
+    if (!room){ setStatus('No room code in this link — go back to Calls and start or join a call.'); return; }
+    if (api && currentRoom === room) return;
+    disposeCall(); currentRoom = room;
+    var mode = params.mode || 'video';
+    var pr = profile();
+    document.getElementById('callRoomLabel').textContent = room;
+    document.getElementById('callTitle').textContent = mode === 'voice' ? 'Voice call' : (mode === 'conference' ? 'Conference' : 'Video call');
+    document.getElementById('callYouLabel').textContent = 'You are in as ' + (pr.name || 'Guest') + (params.avatar === '1' ? ' — represented by your avatar' : '') + '.';
+    paintAvatar(document.getElementById('callAvatarDisc'), pr);
+    var fb = document.getElementById('callFallback'); if (fb) fb.hidden = true;
+    rememberRoom(room, mode);
+    setStatus('Connecting to the call…');
+    var mount = document.getElementById('jitsiMount');
+    function launch(){
+      if (routeName() !== 'call' || currentRoom !== room) return;
+      if (typeof JitsiMeetExternalAPI === 'undefined'){ showFallback(room); return; }
+      try {
+        api = new JitsiMeetExternalAPI(JITSI_DOMAIN, {
+          roomName: room,
+          parentNode: mount,
+          userInfo: { displayName: pr.name || 'HIIYAH Guest' },
+          configOverwrite: {
+            startWithVideoMuted: (mode === 'voice' || params.avatar === '1'),
+            startWithAudioMuted: false,
+            prejoinPageEnabled: false,
+            disableDeepLinking: true
+          },
+          interfaceConfigOverwrite: { MOBILE_APP_PROMO: false, SHOW_JITSI_WATERMARK: false }
+        });
+        api.addListener('videoConferenceJoined', function(){
+          setStatus('Ringing — you are in the room, waiting for them to pick up. Calling is app-to-app: they have to open HIIYAH and join this room. If they do not answer, use “No answer? Leave a message”.');
+          startRing();
+        });
+        api.addListener('participantJoined', function(){ stopRing(); setStatus('They picked up — you are talking.'); });
+        api.addListener('readyToClose', function(){ window.location.hash = '#/calls'; });
+      } catch(e){ showFallback(room); }
+    }
+    if (typeof JitsiMeetExternalAPI !== 'undefined'){ launch(); return; }
+    var scriptEl = document.createElement('script');
+    scriptEl.src = 'https://' + JITSI_DOMAIN + '/external_api.js';
+    scriptEl.onload = launch;
+    scriptEl.onerror = function(){ showFallback(room); };
+    document.head.appendChild(scriptEl);
+    loadTimer = setTimeout(function(){ if (!api) showFallback(room); }, 15000);
+  }
+  function syncCallRoute(){ if (routeName() === 'call'){ startCall(); } else { disposeCall(); } }
+  window.addEventListener('hashchange', syncCallRoute);
+  syncCallRoute();
+
+  var hangupBtn = document.getElementById('hangupBtn');
+  if (hangupBtn) hangupBtn.addEventListener('click', function(){
+    if (api){ try { api.executeCommand('hangup'); } catch(e){} }
+    disposeCall(); window.location.hash = '#/calls';
+  });
+  var leaveMsgBtn = document.getElementById('leaveMsgBtn');
+  if (leaveMsgBtn) leaveMsgBtn.addEventListener('click', function(){
+    var params = callParams();
+    window.location.hash = '#/messages' + (params.room ? ('?to=' + encodeURIComponent(params.room)) : '');
+  });
+  function inviteLink(){
+    var params = callParams();
+    return window.location.href.split('#')[0].replace(/[^/]*$/, 'call.html') + '#/call?room=' + encodeURIComponent(params.room || '') + '&mode=' + encodeURIComponent(params.mode || 'video');
+  }
+  function copyText(text, noteEl, okMsg){
+    function done(){ if (noteEl) noteEl.textContent = okMsg; }
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ if (noteEl) noteEl.textContent = 'Copy did not work here — the link is: ' + text; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  }
+  var cib = document.getElementById('copyInviteBtn');
+  if (cib) cib.addEventListener('click', function(){ copyText(inviteLink(), document.getElementById('callStatus'), 'Invite link copied — send it to the person you are calling. They open it, and they are in this room.'); });
+  var sib = document.getElementById('shareInviteBtn');
+  if (sib) sib.addEventListener('click', function(){
+    var link = inviteLink();
+    if (navigator.share){ navigator.share({ title: 'HIIYAH call', text: 'Join my HIIYAH call: ', url: link }).catch(function(){}); }
+    else { copyText(link, document.getElementById('callStatus'), 'Invite link copied — send it to the person you are calling.'); }
+  });
+
+  // ---------- Muse: connection (Connections page) + in-call panel ----------
+  function paintMuseConn(){
+    var st = document.getElementById('museConnStatus'), dot = document.getElementById('museDot'),
+        onBtn = document.getElementById('museConnectBtn'), offBtn = document.getElementById('museDisconnectBtn');
+    if (!st) return;
+    var c = lsGet(LS_MUSE);
+    if (c && c.connected){
+      st.textContent = 'Muse is connected on this device' + (c.at ? ' — connected ' + c.at : '') + '. Muse\u2019s seat is open in your calls.';
+      dot.classList.add('live'); if (onBtn) onBtn.disabled = true; if (offBtn) offBtn.disabled = false;
+    } else {
+      st.textContent = 'Muse is not connected on this device yet.';
+      dot.classList.remove('live'); if (onBtn) onBtn.disabled = false; if (offBtn) offBtn.disabled = true;
+    }
+  }
+  var mcb = document.getElementById('museConnectBtn');
+  if (mcb) mcb.addEventListener('click', function(){ lsSet(LS_MUSE, { connected: true, at: new Date().toLocaleString() }); paintMuseConn(); });
+  var mdb = document.getElementById('museDisconnectBtn');
+  if (mdb) mdb.addEventListener('click', function(){ lsSet(LS_MUSE, { connected: false }); paintMuseConn(); });
+  paintMuseConn();
+
+  var museInCall = false;
+  var mib = document.getElementById('museInviteBtn'), mrb = document.getElementById('museRemoveBtn');
+  function paintMuseTile(){
+    var tile = document.getElementById('museTile'), st = document.getElementById('museTileStatus'), panel = document.getElementById('musePanel');
+    if (!tile) return;
+    tile.classList.toggle('on', museInCall);
+    st.textContent = museInCall ? 'In this call as your assistant — panel open below. Live Muse voice joins when the voice bridge is live.' : 'Not in this call yet.';
+    if (panel) panel.hidden = !museInCall;
+    if (mib) mib.disabled = museInCall; if (mrb) mrb.disabled = !museInCall;
+  }
+  if (mib) mib.addEventListener('click', function(){ museInCall = true; paintMuseTile(); });
+  if (mrb) mrb.addEventListener('click', function(){ museInCall = false; paintMuseTile(); if (window.speechSynthesis) speechSynthesis.cancel(); });
+  paintMuseTile();
+  var msb = document.getElementById('museSpeakBtn');
+  if (msb) msb.addEventListener('click', function(){
+    var note = document.getElementById('museNote');
+    var text = (document.getElementById('museSpeakText').value || '').trim();
+    if (!text){ note.textContent = 'Type a message first.'; return; }
+    if (!('speechSynthesis' in window)){ note.textContent = 'This browser has no text-to-speech voice — the message cannot be spoken aloud here.'; return; }
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    speechSynthesis.speak(u);
+    note.textContent = 'Speaking with your device\u2019s voice. This is device text-to-speech, not Muse\u2019s live voice.';
+  });
+  var mstop = document.getElementById('museStopBtn');
+  if (mstop) mstop.addEventListener('click', function(){ if (window.speechSynthesis) speechSynthesis.cancel(); });
+  var mcopy = document.getElementById('museCopyBtn');
+  if (mcopy) mcopy.addEventListener('click', function(){
+    var text = (document.getElementById('museSpeakText').value || '').trim();
+    copyText(text, document.getElementById('museNote'), 'Copied — paste it into your Muse app.');
+  });
+
+  paintProfile(); paintRecent();
+})();
+</script>
+
+<!-- ===== /Goddess seat ===== -->
+
+<script>
+(function(){
+  var LS_ACCT = 'hiiyah_account_v1', LS_SESS = 'hiiyah_session_v1';
+  function lsGet(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
+  function unlock(){
+    document.documentElement.classList.remove('hiiyah-locked');
+    var g = document.getElementById('hiiyah-gate');
+    if (g) g.hidden = true;
+  }
+  var suForm = document.getElementById('gateSignupForm');
+  var siForm = document.getElementById('gateSigninForm');
+  var msg = document.getElementById('gateMsg');
+  var showSi = document.getElementById('gateShowSignin');
+  var showSu = document.getElementById('gateShowSignup');
+  if (showSi) showSi.addEventListener('click', function(){ suForm.hidden = true; siForm.hidden = false; msg.textContent = ''; });
+  if (showSu) showSu.addEventListener('click', function(){ siForm.hidden = true; suForm.hidden = false; msg.textContent = ''; });
+  if (lsGet(LS_ACCT) && suForm && siForm){ suForm.hidden = true; siForm.hidden = false; }
+  if (suForm) suForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('gateSuName').value.trim();
+    var email = document.getElementById('gateSuEmail').value.trim();
+    var pw = document.getElementById('gateSuPassword').value;
+    var plan = document.getElementById('gateSuPlan').value;
+    if (!name || !email || !pw){ msg.textContent = 'Fill in your name, email, and password to sign up.'; return; }
+    try {
+      localStorage.setItem(LS_ACCT, JSON.stringify({ name: name, email: email, password: pw, plan: plan, created: new Date().toLocaleString() }));
+      localStorage.setItem(LS_SESS, email);
+    } catch(e){}
+    unlock();
+  });
+  if (siForm) siForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var email = document.getElementById('gateSiEmail').value.trim();
+    var pw = document.getElementById('gateSiPassword').value;
+    var acct = lsGet(LS_ACCT);
+    if (!acct){ msg.textContent = 'No account on this device yet — sign up first.'; return; }
+    if (email !== acct.email || pw !== acct.password){ msg.textContent = 'That email and password do not match the account on this device.'; return; }
+    try { localStorage.setItem(LS_SESS, email); } catch(e){}
+    unlock();
+  });
+  var out = document.getElementById('hiiyah-sign-out');
+  if (out) out.addEventListener('click', function(){
+    try { localStorage.removeItem(LS_SESS); } catch(e){}
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -570,13 +570,18 @@ html.hiiyah-locked body>*:not(#hiiyah-gate){display:none!important}
     <nav class="topnav" aria-label="Pages">
       <a href="index.html#/home" data-nav="home">Home</a>
       <a href="network.html#/network" data-nav="network">Network</a>
+      <a href="apps.html#/apps" data-nav="apps">Apps</a>
       <a href="services.html#/services" data-nav="services">Services</a>
       <a href="phones.html#/phones" data-nav="phones">Phones</a>
       <a href="hubs.html#/hubs" data-nav="hubs">Hubs</a>
       <a href="calls.html#/calls" data-nav="calls">Calls</a>
+      <a href="rooms.html#/rooms" data-nav="rooms">Rooms</a>
       <a href="messages.html#/messages" data-nav="messages">Messages</a>
+      <a href="inbox.html#/inbox" data-nav="inbox">Inbox</a>
       <a href="console.html#/console" data-nav="console">Console</a>
+      <a href="connections.html#/connections" data-nav="connections">Connections</a>
       <a href="membership.html#/membership" data-nav="membership">Membership</a>
+      <a href="goddess.html#/goddess" data-nav="goddess">Goddess</a>
         <a href="install.html#/install" data-nav="install">Install</a>
 
       <a href="index.html" id="hiiyah-sign-out">Sign Out</a>
@@ -622,18 +627,6 @@ html.hiiyah-locked body>*:not(#hiiyah-gate){display:none!important}
 
 
       <div class="conn-block">
-        <h3>Your Muse</h3>
-        <p style="margin:0;font-size:14.5px">Connect your Muse here so Muse — and your avatar — can take part in your HIIYAH calls. This is the one place the connection is made; it is not promoted anywhere else in the app.</p>
-        <p class="mesh-status"><span class="dot" id="museDot" aria-hidden="true"></span><span id="museConnStatus">Muse is not connected on this device yet.</span></p>
-        <div class="btn-row">
-          <button type="button" class="btn ghost" id="museConnectBtn">Connect Muse</button>
-          <button type="button" class="btn ghost" id="museDisconnectBtn" disabled>Disconnect</button>
-          <a class="btn ghost" href="calls.html#/calls">Open Calls</a>
-        </div>
-        <p class="note"><b>What connecting does today:</b> it records the connection on this device and opens Muse's seat in your calls — in any call, use “Bring Muse into this call” on the call page to add Muse's participant tile and assistant panel. <b>What it does not do yet:</b> a live Muse voice speaking on the call needs the Muse voice bridge (a server step) and is not live yet — nothing here claims otherwise. Your avatar is set on the Calls page, under your profile.</p>
-      </div>
-
-      <div class="conn-block">
         <h3>Social media</h3>
         <p style="margin:0;font-size:14.5px">Share this app on your social accounts, or copy its link to post anywhere.</p>
         <div class="share-row">
@@ -649,17 +642,15 @@ html.hiiyah-locked body>*:not(#hiiyah-gate){display:none!important}
         <a class="btn" href="index.html#/home">Back to Home</a>
         <a class="btn ghost" href="apps.html#/apps">About the family apps</a>
       </div>
+      <div class="conn-block">
+        <h3>Your Muse</h3>
+        <p><a href="muse.html#/muse">Open the Your Muse page →</a></p>
+      </div>
     </section>
 
   <footer>
     <span><span class="f-brand">HIIYAH Telecom / EarthNet</span> · Fort Valley, Georgia</span>
     <nav aria-label="Footer">
-      <a href="connections.html#/connections">Connections</a>
-      <a href="calls.html#/calls">Calls</a>
-      <a href="messages.html#/messages">Messages</a>
-      <a href="apps.html#/apps">Family Apps</a>
-      <a href="phones.html#/phones">Phones</a>
-      <a href="install.html#/install">Install</a>
       <a href="privacy.html">Privacy</a>
     </nav>
     <span>&copy; OMNI-PRESENT SOLUTIONS, INC. · All rights reserved</span>
@@ -956,7 +947,7 @@ html.hiiyah-locked body>*:not(#hiiyah-gate){display:none!important}
   });
   // ---- dedicated page router ----
   // Every nav link opens its own page view (hash route). No in-page anchor scrolling.
-  var PAGES = ['home', 'network', 'apps', 'services', 'phones', 'hubs', 'console', 'connections', 'install', 'membership', 'calls', 'call', 'messages'];
+  var PAGES = ['home', 'network', 'apps', 'services', 'phones', 'hubs', 'console', 'connections', 'install', 'membership', 'calls', 'call', 'messages', 'goddess', 'rooms', 'inbox', 'muse', 'forward'];
   var PAGE_TITLES = {
     home: 'HIIYAH Telecom / EarthNet — Home',
     network: 'Network Core — HIIYAH Telecom / EarthNet',
@@ -970,7 +961,12 @@ html.hiiyah-locked body>*:not(#hiiyah-gate){display:none!important}
     membership: 'Membership Agreement — HIIYAH Telecom / EarthNet',
     calls: 'Calls — HIIYAH Telecom / EarthNet',
     call: 'Call — HIIYAH Telecom / EarthNet',
-    messages: 'Messages — HIIYAH Telecom / EarthNet'
+    messages: 'Messages — HIIYAH Telecom / EarthNet',
+    goddess: 'Goddess — HIIYAH Telecom / EarthNet',
+    rooms: 'Rooms — HIIYAH Telecom / EarthNet',
+    inbox: 'Inbox — HIIYAH Telecom / EarthNet',
+    muse: 'Your Muse — HIIYAH Telecom / EarthNet',
+    forward: 'How It Moves Forward — HIIYAH Telecom / EarthNet'
   };
   var pageEls = {};
   Array.prototype.forEach.call(document.querySelectorAll('.page'), function(el){
@@ -1770,146 +1766,8 @@ html.hiiyah-locked body>*:not(#hiiyah-gate){display:none!important}
   paintProfile(); paintRecent();
 })();
 </script>
-<footer class="seo-about" style="padding:16px 20px;font-size:14px;line-height:1.55;opacity:.85"><p>HIIYAH is a communication and telecom app: make free voice calls, video calls and conference calls app-to-app over the internet, join by room code, invite link, or dial pad, and appear as your avatar when you prefer it. Calling is app-to-app only — both people on HIIYAH — and a dedicated Messages page lets you leave voice, video, and text messages and send pictures, videos, and files when nobody answers. HIIYAH's EarthNet hubs are run from Fort Valley, Georgia. eSIM and mobile plan services join the app when the provider connection is completed.</p><p>Created by OPS' Broker — Omni-Present Solutions, Inc., Fort Valley, Georgia.</p></footer>
-<!-- ===== Goddess — on-device assistant seat (planted by Omni-Present Solutions) ===== -->
-<style>
-#gds-head{position:fixed;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:2px solid #c9a227;background:#0a1730;z-index:2147483000;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-#gds-head svg{display:block}
-#gds-pop{position:fixed;left:12px;bottom:68px;max-width:250px;background:#0a1730;color:#e8ecf4;border:1.5px solid #c9a227;border-radius:12px;padding:10px 12px;z-index:2147483001;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none}
-#gds-pop p{margin:0 0 8px}
-#gds-pop button{background:#1d2c4d;color:#e8ecf4;border:1px solid #33477a;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;margin-right:6px}
-#gds-pop button.gold{background:#c9a227;color:#0a1730;border-color:#c9a227;font-weight:700}
-#gds-page{position:fixed;inset:0;background:#0a1730;color:#e8ecf4;z-index:2147483002;display:none;overflow:auto;font:15px/1.5 system-ui,sans-serif}
-#gds-page .gwrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
-#gds-page h2{color:#f3d27a;margin:0 0 4px;font-size:22px}
-#gds-page h3{color:#f3d27a;margin:20px 0 6px;font-size:16px}
-#gds-page .muted{color:#aeb9cf;font-size:13px}
-#gds-page .card{border:1px solid #2a3a5f;border-radius:12px;padding:12px 14px;margin:12px 0;background:#0e1e3d}
-#gds-page .gmsg{margin:0 0 10px}
-#gds-page .gmsg b{color:#f3d27a}
-#gds-log{max-height:320px;overflow:auto}
-#gds-page input[type=text],#gds-page textarea{width:100%;box-sizing:border-box;background:#0a1730;color:#e8ecf4;border:1px solid #33477a;border-radius:8px;padding:9px 10px;font:inherit}
-#gds-page .row{display:flex;gap:8px;margin-top:8px}
-#gds-page .row input{flex:1}
-#gds-page button{background:#1d2c4d;color:#e8ecf4;border:1px solid #33477a;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
-#gds-page button.gold{background:#c9a227;color:#0a1730;border-color:#c9a227;font-weight:700}
-#gds-page .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-#gds-page .chips button{font-size:12.5px;padding:5px 11px}
-#gds-page ul{margin:6px 0;padding-left:18px}
-#gds-back{margin-bottom:10px}
-</style>
-<button id="gds-head" aria-label="Ask Goddess for help" title="Goddess — your on-device assistant">
-<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0a1730" stroke="#c9a227" stroke-width="2"/><path d="M13.5 7.5l2.2 3.2L20 6.4l4.3 4.3 2.2-3.2-1.2 5.5H14.7z" fill="#c9a227"/><circle cx="20" cy="18" r="5.6" fill="#f3d27a"/><path d="M8.5 33.5c2.2-6.8 6.2-9.8 11.5-9.8s9.3 3 11.5 9.8" fill="#f3d27a"/></svg>
-</button>
-<div id="gds-pop" role="dialog" aria-label="Goddess offers help">
-<p>Do you need any help from Goddess?</p>
-<button class="gold" id="gds-pop-yes">Yes, please</button><button id="gds-pop-no">Not now</button>
-</div>
-<div id="gds-page" role="dialog" aria-label="Goddess assistant">
-<div class="gwrap">
-<button id="gds-back">&larr; Back to HIIYAH</button>
-<h2>Goddess — your on-device assistant</h2>
-<p class="muted">Goddess lives right here in HIIYAH, on your device. She is a local assistant — she is not connected to a live server, and nothing you ask her leaves this device. She helps you find things and understand this app, and she can help you word a message — but she never sends anything, never moves money, and never approves anything. Questions she can't answer from this app's public pages go on a list for the team.</p>
-<div class="card"><h3 style="margin-top:0">Who she is — her character</h3>
-<p class="gmsg"><b>Brain:</b> she answers from this app's public pages and what she remembers on this device. <b>Heart:</b> she is on your side and watches for what you might need. <b>Courage:</b> she tells the truth straight, even when the answer is "that isn't public." <b>Obedience:</b> she does what you ask inside her lane — finding, explaining, and helping you word things. <b>God Mode — truth both ways:</b> she never states as fact anything her information doesn't support; when she doesn't know, she says exactly that, and she checks anything you draft to send against what this app actually says before you send it.</p></div>
-<h3>Ask Goddess</h3>
-<div class="card">
-<div id="gds-log"><p class="gmsg"><b>Goddess:</b> Hello — I'm Goddess, your on-device assistant in HIIYAH. Ask me how something in this app works, or tap one of these:</p></div>
-<div class="chips" id="gds-chips"></div>
-<div class="row"><input type="text" id="gds-q" placeholder="Ask Goddess…" aria-label="Ask Goddess"><button class="gold" id="gds-send">Ask</button></div>
-<p class="muted">Tip: say "remember …" and she'll keep it in her memory on this device.</p>
-</div>
-<h3>Word a message — she drafts, you send</h3>
-<div class="card">
-<textarea id="gds-draft" rows="4" placeholder="Write a message you're thinking of sending, and Goddess will check it against what this app actually says."></textarea>
-<div class="row"><button id="gds-check">Check my draft</button><button id="gds-copy">Copy draft</button></div>
-<p class="gmsg" id="gds-verdict" style="margin-top:8px"></p>
-<p class="muted">Goddess never sends. If it checks out, copy it and send it yourself from your own app.</p>
-</div>
-<h3>Waiting for the team</h3>
-<div class="card"><p class="muted" style="margin-top:0">Questions Goddess couldn't answer from the public pages are kept here, on this device, for the team to pick up. Nothing here is sent anywhere by itself.</p>
-<ul id="gds-pile"></ul></div>
-</div>
-</div>
-<script>
-(function(){
-if(window.__GODDESS_SEAT__) return; window.__GODDESS_SEAT__ = true;
-var APP = "HIIYAH", NS = "ops.hiiyah";
-var QA = [{"q": "What is HIIYAH?", "keys": ["what is hiiyah earthnet telecom"], "a": "HIIYAH is the family's communications app, from Fort Valley, Georgia \u2014 voice calls, video calls, and conference rooms you open right in your browser, backed by EarthNet voice, broadband, and wireless services organized hub by hub."}, {"q": "How do I make a call?", "keys": ["make call start calling voice video conference"], "a": "Open the Calls page, start a call, and share your room code with the person you're calling \u2014 or enter theirs to join. Calls run over the public Jitsi Meet service right in your browser, so there's nothing extra to install to talk."}, {"q": "How do I join a call?", "keys": ["join call room code enter invited"], "a": "On the Calls page, enter the room code the other person gave you and join. Keep your code to the people you want in the call \u2014 anyone with the code can enter the room."}, {"q": "Do I need an account to call?", "keys": ["account sign up member join need"], "a": "You can set up your profile and make a call in seconds right in the browser. Joining as a member brings your people and your hubs with you \u2014 the sign-up is on the home page and takes about a minute on this device."}, {"q": "Who made this app?", "keys": ["who made built created company omni-present solutions ops"], "a": "This app is by Omni-Present Solutions, Inc., headquartered in Fort Valley, Georgia."}, {"q": "What other apps are in the family?", "keys": ["other apps family sister apps excalibur finswap hiiyah dominion rides sleep mall"], "a": "The Omni-Present Solutions family: Excalibur Line (hover-rail travel and cargo), FinSwap and FinSwap Wallet (finance), HIIYAH (calling), Dominion Network (TV, radio and media), PMI God's Eye, Omni Rides, Sleep Over (stays), and Clear Magic Mall \u2014 plus the Excalibur Line game. Each app has a Connections link that points to the others."}];
-var SAFE = [];
-var MEM_KEY = NS + '.goddess.memory', PILE_KEY = NS + '.goddess.pile';
-function ls(k, d){ try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }
-function ss(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-function pile(){ return ls(PILE_KEY, []); }
-function addPile(text){ var p = pile(); p.unshift({ text: text, t: new Date().toISOString() }); ss(PILE_KEY, p.slice(0, 50)); renderPile(); }
-function renderPile(){ var ul = document.getElementById('gds-pile'); if(!ul) return; var p = pile();
-  ul.innerHTML = p.length ? p.map(function(x){ return '<li>' + esc(x.text) + '</li>'; }).join('') : '<li class="muted">Nothing waiting right now.</li>'; }
-function esc(s){ return (s || '').replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
-function memory(){ return ls(MEM_KEY, []); }
-var PRIVATE_RE = /(split|percentage|percent|commission|what (fee|cut|share)|how much (do you|does (ops|omni|the platform|the app)|you guys) (keep|take|make|charge)|fee (is|are|structure)|revenue share|ops'?s? share|platform (fee|cut|share)|earnings (split|breakdown))/i;
-function isPrivate(q){ return PRIVATE_RE.test(q); }
-var STOP = {what:1,is:1,the:1,a:1,an:1,of:1,for:1,to:1,do:1,does:1,did:1,you:1,your:1,me:1,my:1,we:1,our:1,it:1,in:1,on:1,and:1,or:1,are:1,can:1,i:1,how:1,when:1,who:1,this:1,that:1,with:1,from:1};
-function toks(s){ return (s || '').toLowerCase().replace(/[^a-z0-9% ]/g, ' ').split(/\s+/).filter(function(w){ return w.length > 2 && !STOP[w]; }); }
-function answer(q){
-  var raw = q || ''; q = raw.toLowerCase();
-  if(isPrivate(raw)){
-    addPile(raw);
-    return 'That part isn\'t public — those numbers live in the sign-up agreement and each member\'s own back office, not on the public pages I read from. I\'ve put your question on the list for the team, and they can walk you through it from your agreement.';
-  }
-  var rm = raw.match(/^\s*remember\s+(.+)/i);
-  if(rm){ var m = memory(); m.push({ text: rm[1].trim(), t: new Date().toISOString() }); ss(MEM_KEY, m.slice(-100)); return 'Remembered — it\'s in my memory on this device: "' + rm[1].trim() + '"'; }
-  var qt = toks(raw), best = null, bs = 0;
-  QA.forEach(function(e){ var et = {}; e.keys.forEach(function(k){ toks(k).forEach(function(w){ et[w] = 1; }); }); var s = 0; qt.forEach(function(w){ if(et[w]) s++; }); var qs = 0; toks(e.q).forEach(function(w){ if(qt.indexOf(w) !== -1) qs++; }); s += 2 * qs; if(s > bs){ bs = s; best = e; } });
-  if(best && bs >= (qt.length <= 3 ? 2 : 3)) return best.a;
-  var mem = memory(), mb = null, ms = 0;
-  mem.forEach(function(en){ var et = {}; toks(en.text).forEach(function(w){ et[w] = 1; }); var s = 0; qt.forEach(function(w){ if(et[w]) s++; }); if(s > ms){ ms = s; mb = en; } });
-  if(mb && ms >= 2) return 'From my memory on this device: ' + mb.text;
-  addPile(raw);
-  return 'I don\'t have that in ' + APP + '\'s public pages, so I won\'t guess at it. I\'ve put your question on the list for the team — and if it\'s about finding something in the app, tell me what you\'re looking at and I\'ll point you to the right page.';
-}
-function claimCheck(text){
-  var t = text || '', flags = [];
-  var pcts = t.match(/\d+(?:\.\d+)?\s?%/g) || [];
-  pcts.forEach(function(p){ var n = p.replace(/\s/g, ''); if(SAFE.indexOf(n) === -1) flags.push('"' + p + '" isn\'t a number ' + APP + ' states on its public pages'); });
-  if(/\$\s?\d/.test(t) && !SAFE.some(function(s){ return t.replace(/\s/g, '').indexOf(s) !== -1; })) flags.push('a dollar figure that ' + APP + ' doesn\'t state publicly in my pages');
-  if(/(fee|split|commission|we keep|ops keeps|platform takes)/i.test(t) && pcts.length) flags.push('money-split or fee claims belong in the agreement, not in a message from the public pages');
-  if(flags.length) return { ok: false, text: 'Hold on — the truth gate flags this: ' + flags.join('; ') + '. I can\'t clear that to send as written.' };
-  return { ok: true, text: 'That checks out against what ' + APP + ' says publicly. Copy it and send it yourself whenever you\'re ready — I never send for you.' };
-}
-/* --- panel --- */
-var page = document.getElementById('gds-page'), log = document.getElementById('gds-log');
-function say(who, text){ var p = document.createElement('p'); p.className = 'gmsg'; p.innerHTML = '<b>' + esc(who) + ':</b> ' + esc(text); log.appendChild(p); log.scrollTop = log.scrollHeight; }
-function openPage(){ page.style.display = 'block'; hidePop(); renderPile(); }
-function closePage(){ page.style.display = 'none'; poke(); }
-document.getElementById('gds-head').addEventListener('click', openPage);
-document.getElementById('gds-back').addEventListener('click', closePage);
-var chips = document.getElementById('gds-chips');
-QA.slice(0, 4).forEach(function(e){ var b = document.createElement('button'); b.textContent = e.q; b.addEventListener('click', function(){ say('You', e.q); say('Goddess', answer(e.q)); }); chips.appendChild(b); });
-function ask(){ var inp = document.getElementById('gds-q'); var v = inp.value.trim(); if(!v) return; inp.value = ''; say('You', v); say('Goddess', answer(v)); }
-document.getElementById('gds-send').addEventListener('click', ask);
-document.getElementById('gds-q').addEventListener('keydown', function(e){ if(e.key === 'Enter') ask(); });
-document.getElementById('gds-check').addEventListener('click', function(){ var d = document.getElementById('gds-draft').value; var v = document.getElementById('gds-verdict'); if(!d.trim()){ v.textContent = 'Write a draft first and I\'ll check it.'; return; } var r = claimCheck(d); v.innerHTML = '<b>Goddess:</b> ' + esc(r.text); });
-document.getElementById('gds-copy').addEventListener('click', function(){ var d = document.getElementById('gds-draft'); d.select(); try{ navigator.clipboard.writeText(d.value); }catch(e){ try{ document.execCommand('copy'); }catch(e2){} } document.getElementById('gds-verdict').innerHTML = '<b>Goddess:</b> Copied. Send it yourself from your own app — I never send.'; });
-/* --- idle floating head pop-up --- */
-var IDLE_MS = 45000, COOLDOWN_MS = 10 * 60 * 1000;
-var lastAct = Date.now(), cooldownUntil = 0, popShownThisStretch = false, popVisible = false;
-var pop = document.getElementById('gds-pop');
-function showPop(){ if(popVisible || page.style.display === 'block') return; pop.style.display = 'block'; popVisible = true; popShownThisStretch = true; }
-function hidePop(){ pop.style.display = 'none'; popVisible = false; }
-function poke(){ lastAct = Date.now(); if(popVisible){ hidePop(); cooldownUntil = Date.now() + COOLDOWN_MS; } popShownThisStretch = false; }
-['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function(ev){ window.addEventListener(ev, function(e){ if(e.target && (e.target.id === 'gds-pop' || e.target.closest && e.target.closest('#gds-pop'))) return; poke(); }, { passive: true }); });
-window.addEventListener('scroll', function(){ poke(); }, { passive: true });
-document.getElementById('gds-pop-yes').addEventListener('click', function(){ openPage(); });
-document.getElementById('gds-pop-no').addEventListener('click', function(){ hidePop(); cooldownUntil = Date.now() + COOLDOWN_MS; lastAct = Date.now(); });
-setInterval(function(){ if(!popVisible && !popShownThisStretch && Date.now() - lastAct >= IDLE_MS && Date.now() >= cooldownUntil && page.style.display !== 'block') showPop(); }, 3000);
-window.GODDESS_SEAT = { answer: answer, claimCheck: claimCheck, open: openPage, pile: pile,
-  _testIdle: function(){ lastAct = 0; popShownThisStretch = false; if(Date.now() >= cooldownUntil && page.style.display !== 'block') showPop(); return popVisible; },
-  _popVisible: function(){ return popVisible; }, _poke: poke };
-renderPile();
-})();
-</script>
-<!-- ===== /Goddess seat ===== -->
 
+<!-- ===== /Goddess seat ===== -->
 
 <script>
 (function(){
